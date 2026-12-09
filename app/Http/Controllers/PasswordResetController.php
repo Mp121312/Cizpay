@@ -21,10 +21,18 @@ class PasswordResetController extends Controller
     public function sendResetLink(Request $request)
     {
         $request->validate([
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
         ]);
 
-        $status = Password::sendResetLink($request->only('email'));
+        try {
+            $status = Password::sendResetLink($request->only('email'));
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return back()
+                ->withErrors(['email' => 'Unable to send the reset link right now. Please try again later.'])
+                ->withInput($request->only('email'));
+        }
 
         // Use the same response for unknown email addresses to avoid account enumeration.
         if ($status === Password::RESET_LINK_SENT || $status === Password::INVALID_USER) {
@@ -49,7 +57,7 @@ class PasswordResetController extends Controller
     {
         return view('auth.reset-password', [
             'token' => $token,
-            'email' => $request->query('email', ''),
+            'email' => is_string($request->query('email')) ? $request->query('email') : '',
         ]);
     }
 
@@ -58,7 +66,7 @@ class PasswordResetController extends Controller
     {
         $request->validate([
             'token' => ['required', 'string'],
-            'email' => ['required', 'email', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'confirmed', 'string', 'min:6'],
         ]);
 
