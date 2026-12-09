@@ -1085,7 +1085,7 @@
         }
 
     </style>
-</head>
+<style>@media(max-width:767px){.heading{font-size:clamp(27px,7vw,34px)!important}.subheading{font-size:14px!important;line-height:1.5!important}.field-label,.forgot-link,.remember,.register-line{font-size:13px!important}.input{font-size:16px!important;min-height:49px!important}.login-button{font-size:15px!important;min-height:50px!important}.login-form{gap:13px!important}.card-footer,.secure-label,.field-error,.alert{font-size:12px!important}.login-card{height:auto!important;min-height:0!important}.card-content{gap:12px!important;}.mobile-brand{margin-bottom:18px!important;}} </style></head>
 <body>
 <div class="screen">
     <main class="layout">
