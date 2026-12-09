@@ -322,6 +322,82 @@
 @media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto!important;}}
 </style>
 
+
+<style>
+/* CizPay Meridian — original mobile fintech visual system */
+@media(max-width:767px){
+  .cizpay-app-shell{background:#edf3f8!important;color:#10253b;}
+  .cizpay-app-shell main{padding:16px 14px 28px!important;}
+  .cizpay-app-shell > .cizpay-main-wrap{padding-bottom:calc(94px + env(safe-area-inset-bottom));}
+  .cizpay-app-shell > .cizpay-mobile-header{height:66px!important;padding:0 17px!important;border-bottom:1px solid #e3edf3!important;}
+  .cizpay-mobile-header [data-sidebar-toggle]{background:#edf3f8!important;border-radius:14px;color:#173957;}
+  .cizpay-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 10px calc(8px + env(safe-area-inset-bottom))!important;border-top:1px solid #e0eaf1!important;}
+  .cizpay-bottom-nav a{font-size:11px!important;min-height:56px!important;color:#52677b!important;}
+  .cizpay-bottom-nav a[aria-current=page]{background:#e5f5f0!important;color:#086b58!important;}
+  .cizpay-bottom-nav a.cizpay-nav-create{background:#103650!important;color:white!important;border-radius:16px;box-shadow:0 5px 12px #10365028;}
+  .cizpay-bottom-nav a.cizpay-nav-create svg{width:25px;height:25px;}
+  .cizpay-app-shell #sidebar nav a{border-radius:12px;}
+  .g97-dashboard > .g97-top-area{display:none!important;}
+  .cp-meridian-home{display:grid!important;gap:12px;margin:0 0 20px;}
+  .cp-meridian-greeting{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .cp-meridian-greeting h1{font-size:23px!important;line-height:1.23!important;margin:2px 0;color:#122b42;font-weight:800;}
+  .cp-meridian-greeting p{margin:0;color:#52677b;font-size:13px;font-weight:600;}
+  .cp-meridian-switch{display:flex;gap:4px;border:1px solid #dce8ef;background:#fff;padding:4px;border-radius:13px;}
+  .cp-meridian-switch a{flex:1;min-height:42px;display:grid;place-items:center;color:#53677b;font-size:13px;font-weight:700;text-decoration:none;border-radius:10px;}
+  .cp-meridian-switch a[aria-current=page]{background:#0b7667;color:white;}
+  .cp-meridian-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;background:radial-gradient(circle at 95% 8%,#1db7a23b,transparent 46%),linear-gradient(135deg,#0a263c,#11465a 78%,#087c75);color:white;padding:21px 19px;box-shadow:0 12px 25px #123c5328;}
+  .cp-meridian-hero::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-58px;bottom:-94px;border:1px solid #ffffff4d;box-shadow:0 0 0 22px #ffffff0e,0 0 0 44px #ffffff08;pointer-events:none;z-index:-1;}
+  .cp-meridian-hero-top{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;align-items:center;}
+  .cp-meridian-hero-art{width:100%;height:auto;}
+  .cp-meridian-caption{font-size:12px;color:#b8e1e2;margin-bottom:5px;font-weight:650;}
+  .cp-meridian-amount{font-size:clamp(24px,7vw,32px);line-height:1.14;font-weight:800;letter-spacing:-.05em;overflow-wrap:anywhere;}
+  .cp-meridian-hint{font-size:12px;color:#ddf4f0;margin-top:6px;}
+  .cp-meridian-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:16px;}
+  .cp-meridian-actions a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px;border-radius:12px;font-size:13px;font-weight:750;text-decoration:none;text-align:center;}
+  .cp-meridian-actions a:first-child{background:#fff;color:#103650;}
+  .cp-meridian-actions a:nth-child(2){border:1px solid #ffffff44;background:#ffffff12;color:#fff;}
+  .g97-stats{gap:12px!important;margin-bottom:22px!important;}
+  .g97-stat{border:1px solid #dce8ef!important;border-top-width:1px!important;background:#fff!important;border-radius:19px!important;box-shadow:0 4px 12px #17395708!important;padding:16px 13px!important;}
+  .g97-stat-label{font-size:13px!important;color:#52677b!important;}
+  .g97-stat-value{font-size:clamp(20px,5vw,26px)!important;color:#102b42!important;}
+  .g97-stat-hint{font-size:12px!important;color:#5c6e7e!important;}
+  .g97-section-title,.g97-panel-title,.orders-results-title,.accounts-section-heading h2,.gs-section-title,.gb-plan-heading h2,.od-card-title{font-size:19px!important;font-weight:750!important;color:#16364c;}
+  .g97-section-subtitle,.g97-panel-caption,.orders-heading-subtitle,.accounts-section-heading p{font-size:13px!important;color:#5c6e7e;}
+  .g97-quick-card,.g97-panel,.g97-recent,.orders-results-card,.account-card,.g97-form-card,.gb-plan,.gs-section,.od-card,.cp-card{border:1px solid #dce8ef!important;box-shadow:0 4px 14px #17395709!important;border-radius:20px!important;background:#fff!important;}
+  .g97-quick-card{min-height:78px!important;padding:14px!important;}
+  .g97-quick-title{font-size:15px!important;color:#16364c!important;}
+  .g97-quick-desc{font-size:13px!important;color:#5a6d80!important;}
+  .orders-page,.accounts-page,.g97-page,.g97-settings,.od-page{background:transparent!important;padding-left:0!important;padding-right:0!important;}
+  .orders-overview{border:1px solid #dce8ef!important;background:#fff!important;border-radius:22px!important;padding:16px!important;box-shadow:0 5px 16px #1739570b!important;}
+  .orders-stat{background:#f3f8fb!important;border:1px solid #e0ebf1!important;border-radius:14px!important;padding:12px!important;}
+  .orders-heading-title{color:#122b42!important;}
+  .orders-marketing{min-height:52px!important;padding:12px!important;border-radius:14px!important;}
+  .orders-mobile-number,.orders-mobile-amount-value{font-size:15px!important;}
+  .accounts-hero,.g97-banner,.gs-hero,.gb-hero,.od-hero,.cp-hero{background:radial-gradient(circle at 95% 4%,#1db7a244,transparent 40%),linear-gradient(135deg,#0b2c44,#125468 80%,#087b72)!important;color:white!important;border-radius:23px!important;box-shadow:0 10px 22px #123c5324!important;}
+  .accounts-hero-title,.gs-hero-title,.gb-hero-title,.od-hero-amount,.g97-banner-title{color:white!important;font-size:26px!important;}
+  .accounts-hero-description,.g97-banner-text,.gs-hero-description,.gb-hero-subtitle{color:#d9f1f0!important;font-size:14px!important;}
+  .accounts-hero-stat{background:#ffffff12!important;border:1px solid #ffffff28!important;}
+  .g97-page .g97-banner{min-height:154px!important;grid-template-columns:minmax(0,1fr) 70px!important;}
+  .g97-page .g97-banner-art{width:65px!important;height:65px!important;border-radius:18px!important;background:#ffffff24!important;}
+  .g97-form-heading,.gs-section-head,.od-card-header{background:#f8fbfd!important;border-radius:19px 19px 0 0;}
+  .g97-form-body{padding:18px!important;}
+  .g97-option-button{border-radius:14px!important;}
+  .g97-amount-box{border-radius:15px!important;background:#f5f9fc!important;}
+  .g97-submit-button,.accounts-add-mobile,.orders-add-mobile,.gb-purchase{background:linear-gradient(135deg,#103650,#087e72)!important;color:#fff!important;border:0!important;border-radius:14px!important;min-height:52px!important;font-size:15px!important;}
+  .gb-content{padding:16px 0 24px!important;}
+  .gb-plan{padding:19px!important;}
+  .gb-feature{font-size:14px!important;}
+  .gb-price{color:#103650!important;}
+  .cp-hero{padding:22px!important;}
+  .cp-hero h2{font-size:27px!important;}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+  @keyframes cp-meridian-rise{from{opacity:.75;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+  .cp-meridian-hero,.orders-overview,.g97-form-card,.account-card,.gb-plan,.gs-section,.od-card,.cp-card{animation:cp-meridian-rise .35s ease-out both;}
+  .cp-meridian-hero-art{animation:cizpay-mobile-float 3s ease-in-out 2;}
+}
+</style>
+
 </head>
 <body class="h-full bg-slate-50 text-slate-800 antialiased">
     @yield('body')
