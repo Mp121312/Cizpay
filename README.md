@@ -1,0 +1,1 @@
+Cizpay repository connection test
