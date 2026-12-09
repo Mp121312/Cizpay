@@ -62,7 +62,7 @@
 >
     {{-- MOBILE TOP HEADER --}}
     <div
-        class="lg:hidden sticky top-0 z-50 flex items-center justify-between px-4 h-14"
+        class="lg:hidden sticky top-0 z-50 flex items-center justify-between px-4 h-14 cizpay-mobile-header"
         style="
             position: sticky;
             top: 0;
@@ -265,11 +265,12 @@
     <nav class="cizpay-bottom-nav" style="display:none" aria-label="Quick navigation">
         @foreach ([
             ['dashboard','Home','home','dashboard'],
-            ['orders.index','Orders','receipt','orders.*'],
+            ['orders.index','Orders','receipt','orders.index'],
+            ['orders.create','Create','plus','orders.create'],
             ['accounts.index','UPI','qr','accounts.*'],
             ['settings','Settings','key','settings*']
         ] as [$quickRoute,$quickLabel,$quickIcon,$quickPattern])
-            <a href="{{ route($quickRoute) }}" aria-current="{{ request()->routeIs($quickPattern) ? 'page' : 'false' }}">
+            <a href="{{ route($quickRoute) }}" @class(['cizpay-nav-create' => $quickRoute === 'orders.create']) aria-current="{{ request()->routeIs($quickPattern) ? 'page' : 'false' }}">
                 <x-icon :name="$quickIcon" />
                 <span>{{ $quickLabel }}</span>
             </a>
