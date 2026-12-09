@@ -1137,6 +1137,45 @@
 
 <div class="g97-dashboard">
 
+    {{-- Original CizPay mobile dashboard, uses existing real merchant stats --}}
+    <section class="cp-meridian-home" style="display:none" aria-label="Mobile payment overview">
+        <div class="cp-meridian-greeting">
+            <div><p>CizPay merchant workspace</p><h1>{{ $greeting }}, {{ $firstName }}</h1></div>
+            <span aria-hidden="true" style="width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#fff;color:#087c72;border:1px solid #dce8ef"><x-icon name="shield" class="w-6 h-6" /></span>
+        </div>
+        <div class="cp-meridian-switch" aria-label="Payment environment">
+            <a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live payments</a>
+            <a href="{{ route('dashboard', ['environment' => 'sandbox']) }}" aria-current="{{ $isSandbox ? 'page' : 'false' }}">Sandbox</a>
+        </div>
+        <div class="cp-meridian-hero">
+            <div class="cp-meridian-hero-top">
+                <div>
+                    <div class="cp-meridian-caption">{{ $isSandbox ? 'Simulated today' : 'Collected today' }}</div>
+                    <div class="cp-meridian-amount">{{ $inr($stats['today_amount']) }}</div>
+                    <div class="cp-meridian-hint">{{ $stats['today_count'] }} payments · {{ now()->format('d M') }}</div>
+                </div>
+                <svg class="cp-meridian-hero-art" aria-hidden="true" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="55" cy="55" r="49" fill="#ffffff" fill-opacity=".09"/>
+                    <rect x="14" y="26" width="66" height="45" rx="10" fill="#b0e9df"/>
+                    <rect x="20" y="33" width="16" height="14" rx="4" fill="#0a4350"/>
+                    <path d="M23 53h29m-29 7h19" stroke="#0a4350" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="57" y="42" width="37" height="53" rx="9" fill="#fff" stroke="#9bdcd3" stroke-width="2"/>
+                    <rect x="62" y="49" width="27" height="34" rx="4" fill="#e3f6f1"/>
+                    <path d="M66 54h8v8h-8zm12 0h8v8h-8zm-12 12h8v8h-8zm12 0h4v4h-4zm4 4h4v4h-4z" fill="#0a4350"/>
+                    <circle cx="90" cy="27" r="13" fill="#28c7a1"/>
+                    <path d="m84 27 4 4 8-8" stroke="#0a4350" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="cp-meridian-actions">
+                @if (! $isSandbox)
+                    <a href="{{ route('orders.create') }}"><x-icon name="plus" class="w-5 h-5" /> Create link</a>
+                @endif
+                <a href="{{ route('orders.index', ['environment' => $environment]) }}"><x-icon name="receipt" class="w-5 h-5" /> Transactions</a>
+            </div>
+        </div>
+    </section>
+
+
     {{-- ==========================================
          GREETING HEADER
     =========================================== --}}
