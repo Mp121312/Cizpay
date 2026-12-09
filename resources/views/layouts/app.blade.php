@@ -37,7 +37,7 @@
 @endphp
 
 <div
-    class="min-h-screen"
+    class="min-h-screen cizpay-app-shell"
     style="
         background-color: #f8faff;
         background-image:
@@ -203,7 +203,7 @@
     </aside>
 
     {{-- MAIN CONTENT --}}
-    <div class="lg:pl-64 min-h-screen">
+    <div class="lg:pl-64 min-h-screen cizpay-main-wrap">
         <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-6 lg:py-10">
 
             {{-- PAGE HEADING --}}
@@ -262,5 +262,18 @@
 
         </main>
     </div>
+    <nav class="cizpay-bottom-nav" style="display:none" aria-label="Quick navigation">
+        @foreach ([
+            ['dashboard','Home','home','dashboard'],
+            ['orders.index','Orders','receipt','orders.*'],
+            ['accounts.index','UPI','qr','accounts.*'],
+            ['settings','Settings','key','settings*']
+        ] as [$quickRoute,$quickLabel,$quickIcon,$quickPattern])
+            <a href="{{ route($quickRoute) }}" aria-current="{{ request()->routeIs($quickPattern) ? 'page' : 'false' }}">
+                <x-icon :name="$quickIcon" />
+                <span>{{ $quickLabel }}</span>
+            </a>
+        @endforeach
+    </nav>
 </div>
 @endsection
