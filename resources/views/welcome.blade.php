@@ -48,6 +48,24 @@ body .bg-white a.btn.btn-primary:active,
 body .bg-white button.btn.btn-primary:active {
     transform: translateY(1px);
 }
+@media(max-width:767px){
+.cizpay-public-hero{background:#eef7f6!important}
+.cizpay-public-hero>.absolute.inset-0{background:radial-gradient(circle at 92% 15%,#c1eee4,transparent 48%),linear-gradient(145deg,#f4faf9,#eaf3f7)!important}
+.cizpay-public-hero>div.relative.mx-auto{padding:25px 18px 42px!important;gap:27px!important}
+.cizpay-public-hero h1{color:#0d2b40!important;font-size:clamp(32px,9vw,43px)!important;letter-spacing:-.045em!important}
+.cizpay-public-hero h1 .bg-clip-text{background-image:linear-gradient(120deg,#075d56,#158ab2)!important}
+.cizpay-public-hero .btn-primary{background:linear-gradient(135deg,#103650,#087e72)!important;box-shadow:0 8px 19px #10365025!important}
+.cizpay-public-hero .btn-secondary{border-radius:14px!important}
+.cizpay-public-hero .mt-10.flex.flex-wrap.gap-3{display:grid!important;grid-template-columns:minmax(0,1fr);gap:9px!important}
+.cizpay-public-hero .mt-10.flex.flex-wrap.gap-3 a{width:100%;justify-content:center}
+.cizpay-product-demo>.relative.bg-white{border-radius:23px!important;box-shadow:0 16px 32px #0d384e20!important}
+.cizpay-product-demo .bg-slate-950{background:linear-gradient(135deg,#0a263c,#0c746a)!important}
+.cizpay-public-hero .btn{border-radius:14px!important}
+#features,#how,#pricing{padding-top:48px!important;padding-bottom:48px!important}
+#features h2,#how h2,#pricing h2{font-size:28px!important;line-height:1.2!important;letter-spacing:-.035em}
+#features p,#how p,#pricing p{line-height:1.6}
+#features .mt-14{margin-top:25px!important}
+}
 </style>
 
 <div class="bg-white">
@@ -101,6 +119,7 @@ body .bg-white button.btn.btn-primary:active {
                         <div class="text-right"><div class="text-xs text-slate-400">Amount</div><div class="font-bold">₹2,499.00</div></div>
                     </div>
                     <div class="p-6 flex flex-col items-center">
+                        <span class="text-xs font-semibold text-slate-500 mb-3" aria-label="Example checkout">Checkout preview</span>
                         <div class="p-3 rounded-xl ring-1 ring-slate-200">
                             <svg viewBox="0 0 29 29" class="w-40 h-40" shape-rendering="crispEdges">
                                 @php
