@@ -332,7 +332,7 @@ class MobileApiController extends Controller
             'source_type' => ['nullable', 'string', 'in:sms,upi_notification,gmail_preview,gmail_full'],
             'direction' => ['nullable', 'string', 'in:credit,informational'],
             'amount' => ['nullable', 'numeric', 'min:0.01', 'max:10000000'],
-            'transaction_reference' => ['nullable', 'string', 'max:64'],
+            'transaction_reference' => ['nullable', 'string', 'max:40'],
             'payer_name' => ['nullable', 'string', 'max:100'],
             'auto_verify_eligible' => ['nullable', 'boolean'],
         ]);
@@ -415,14 +415,14 @@ class MobileApiController extends Controller
             'com.google.android.apps.nbu.paisa.user',
             'com.phonepe.app', 'com.phonepe.app.business',
             'net.one97.paytm',
-            'in.org.npci.upiapp', 'com.sbi.SBIPay',
+            'in.org.npci.upiapp', 'com.sbi.sbipay',
             'com.csam.icici.bank.imobile', 'com.snapwork.hdfc',
             'com.axis.mobile', 'com.kotak.bank.mobile',
             'com.bankofbaroda.mpassbook', 'com.pnb.pnbone',
             'com.canarabank.mobility', 'com.unionbank.ecommerce.mobile.android',
-            'com.idfcfirstbank.optimus', 'com.federalbank.mFi',
+            'com.idfcfirstbank.optimus', 'com.federalbank.mfi',
             'com.indusind.mobile', 'com.mobikwik_new',
-            'com.freecharge.android', 'com.amazon.mShop.android.shopping',
+            'com.freecharge.android', 'com.amazon.mshop.android.shopping',
             'com.dreamplug.androidapp', 'com.cred.club', 'com.payzapp',
             'com.jupiter.money', 'com.sliceit', 'com.sbm.mobilebanking',
         ];
@@ -599,7 +599,7 @@ class MobileApiController extends Controller
             'payer_name' => $payerName,
             'match_status' => $match['status'] ?? 'unmatched',
             'matched_order_no' => $match['order_id'] ?? null,
-            'match_note' => $match['message'] ?? null,
+            'match_note' => isset($match['message']) ? mb_substr((string) $match['message'], 0, 180) : null,
             ])->save();
 
             return response()->json([
