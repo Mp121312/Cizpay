@@ -22,8 +22,8 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string'],
         ]);
 
         // Per-email+IP lockout after 10 failures in 15 minutes.
@@ -194,7 +194,7 @@ class AuthController extends Controller
     private function rateLimitKey(Request $request): string
     {
         return 'login:' . sha1(
-            $request->input('email') . '|' . $request->ip()
+            mb_strtolower(trim((string) $request->input('email'))) . '|' . $request->ip()
         );
     }
 
@@ -206,7 +206,7 @@ class AuthController extends Controller
     private function failCountKey(Request $request): string
     {
         return 'login_fails:' . sha1(
-            $request->input('email') . '|' . $request->ip()
+            mb_strtolower(trim((string) $request->input('email'))) . '|' . $request->ip()
         );
     }
 
@@ -218,7 +218,7 @@ class AuthController extends Controller
     private function lockKey(Request $request): string
     {
         return 'login_lock:' . sha1(
-            $request->input('email') . '|' . $request->ip()
+            mb_strtolower(trim((string) $request->input('email'))) . '|' . $request->ip()
         );
     }
 }
