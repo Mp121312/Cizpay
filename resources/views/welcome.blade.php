@@ -2,6 +2,9 @@
 @section('title', 'Accept UPI payments directly in your bank account')
 
 @section('body')
+@if(request()->query('deployment_check') === 'cizpay-0912')
+    <div role="status" style="padding:16px;text-align:center;background:#dcfce7;color:#14532d;font-weight:700">CIZPAY AUTO DEPLOY TEST PASSED — 0912</div>
+@endif
 <style nonce="{{ $csp_nonce }}">
 /* CIZPAY_HOMEPAGE_PRIMARY_BUTTONS_V1 */
 
