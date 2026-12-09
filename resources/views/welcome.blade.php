@@ -54,7 +54,7 @@ body .bg-white button.btn.btn-primary:active {
     @include('layouts.public-nav')
 
     {{-- Hero --}}
-    <section class="relative overflow-hidden bg-white">
+    <section class="relative overflow-hidden bg-white cizpay-public-hero">
         <div class="absolute inset-0 -z-0" style="background: radial-gradient(900px circle at 80% -10%, rgb(99 102 241 / .13), transparent 55%), radial-gradient(600px circle at 5% 100%, rgb(14 165 233 / .09), transparent 55%);"></div>
         <div class="absolute top-16 right-0 w-80 h-80 bg-brand-100/30 rounded-full blur-3xl -z-0 pointer-events-none"></div>
         <div class="absolute bottom-0 left-0 w-64 h-64 bg-sky-100/30 rounded-full blur-3xl -z-0 pointer-events-none"></div>
@@ -90,7 +90,7 @@ body .bg-white button.btn.btn-primary:active {
             </div>
 
             {{-- Product mock --}}
-            <div class="relative mx-auto w-full max-w-md">
+            <div class="relative mx-auto w-full max-w-md cizpay-product-demo">
                 <div class="absolute -inset-4 bg-gradient-to-tr from-brand-200/50 to-sky-200/40 blur-2xl rounded-[2rem]"></div>
                 <div class="relative bg-white rounded-2xl shadow-pop ring-1 ring-slate-200 overflow-hidden">
                     <div class="bg-slate-950 text-white px-6 py-5 flex items-center justify-between">
