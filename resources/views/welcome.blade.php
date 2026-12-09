@@ -50,6 +50,7 @@ body .bg-white button.btn.btn-primary:active {
 }
 @media(max-width:767px){
 .cizpay-public-hero{background:#eef7f6!important}
+.cizpay-preview-label{display:inline-block!important}
 .cizpay-public-hero>.absolute.inset-0{background:radial-gradient(circle at 92% 15%,#c1eee4,transparent 48%),linear-gradient(145deg,#f4faf9,#eaf3f7)!important}
 .cizpay-public-hero>div.relative.mx-auto{padding:25px 18px 42px!important;gap:27px!important}
 .cizpay-public-hero h1{color:#0d2b40!important;font-size:clamp(32px,9vw,43px)!important;letter-spacing:-.045em!important}
@@ -119,7 +120,7 @@ body .bg-white button.btn.btn-primary:active {
                         <div class="text-right"><div class="text-xs text-slate-400">Amount</div><div class="font-bold">₹2,499.00</div></div>
                     </div>
                     <div class="p-6 flex flex-col items-center">
-                        <span class="text-xs font-semibold text-slate-500 mb-3" aria-label="Example checkout">Checkout preview</span>
+                        <span class="text-xs font-semibold text-slate-500 mb-3 cizpay-preview-label" style="display:none" aria-label="Example checkout">Checkout preview</span>
                         <div class="p-3 rounded-xl ring-1 ring-slate-200">
                             <svg viewBox="0 0 29 29" class="w-40 h-40" shape-rendering="crispEdges">
                                 @php
