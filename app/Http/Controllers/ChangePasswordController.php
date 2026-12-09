@@ -16,8 +16,8 @@ class ChangePasswordController extends Controller
     public function update(Request $request)
     {
         $request->validate([
-            'current_password' => ['required'],
-            'password' => ['required', 'confirmed', $this->passwordRule()],
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'confirmed', $this->passwordRule()],
         ], [
             'password.confirmed' => 'The new passwords do not match.',
         ]);
