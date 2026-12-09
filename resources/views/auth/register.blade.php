@@ -303,7 +303,7 @@
             }
         }
     </style>
-</head>
+<style>@media(max-width:767px){.heading{font-size:29px!important}.subheading{font-size:14px!important;line-height:1.55!important}.field-label,.login-line{font-size:13px!important}.field-input{font-size:16px!important;min-height:49px!important}.submit-button{font-size:15px!important;min-height:50px!important}.password-hint,.payment-note,.field-error,.footer,.alert{font-size:12px!important;line-height:1.5!important}} </style></head>
 <body>
 <div class="page">
     <main class="signup-card">
