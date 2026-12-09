@@ -1,92 +1,3 @@
-(
-set -eu
-cd "$HOME/domains/cizpay.com/public_html"
-php=/usr/local/php84/bin/php
-test -x "$php"
-test -f artisan
-stage="$(mktemp -d)"
-
-cat > "$stage/mobile-app.patch" <<'PATCH'
---- a/routes/web.php
-+++ b/routes/web.php
-@@ -310,2 +310,6 @@
-         ->name('mobile-app.devices.revoke');
-+    Route::delete('/mobile-app/devices/{device}/remove', [MobileDeviceController::class, 'remove'])
-+        ->name('mobile-app.devices.remove');
-+    Route::get('/mobile-app/download', [MobileDeviceController::class, 'download'])
-+        ->name('mobile-app.download');
- 
---- a/app/Http/Controllers/MobileDeviceController.php
-+++ b/app/Http/Controllers/MobileDeviceController.php
-@@ -15,3 +15,7 @@
-         return view('mobile-app.index', [
--            'devices' => $request->user()->mobileDevices()->latest()->get(),
-+            'devices' => $request->user()->mobileDevices()
-+                ->whereNull('removed_at')
-+                ->orderByRaw('CASE WHEN revoked_at IS NULL THEN 0 ELSE 1 END')
-+                ->latest()->get(),
-+            'apkAvailable' => is_readable($this->apkPath()),
-         ]);
-@@ -38,2 +42,36 @@
-     }
-+
-+    public function remove(Request $request, MerchantMobileDevice $device)
-+    {
-+        abort_if($request->user()->isAdmin(), 404);
-+
-+        $updated = $request->user()->mobileDevices()
-+            ->whereKey($device->getKey())
-+            ->whereNull('removed_at')
-+            ->update([
-+                'removed_at' => now(),
-+                'revoked_at' => $device->revoked_at ?? now(),
-+            ]);
-+
-+        abort_unless($updated, 404);
-+
-+        return redirect()->route('mobile-app.index')->with('status', 'Mobile device removed.');
-+    }
-+
-+    public function download(Request $request)
-+    {
-+        abort_if($request->user()->isAdmin(), 404);
-+        abort_unless(is_readable($this->apkPath()), 404);
-+
-+        return response()->download($this->apkPath(), 'CizPay-8.5.12.apk', [
-+            'Content-Type' => 'application/vnd.android.package-archive',
-+            'Cache-Control' => 'private, no-store',
-+        ]);
-+    }
-+
-+    private function apkPath(): string
-+    {
-+        return storage_path('app/private/cizpay/CizPay-8.5.12.apk');
-+    }
-+
- }
-PATCH
-
-migration=2026_12_09_094500_add_removed_at_to_merchant_mobile_devices.php
-cat > "$stage/$migration" <<'PHP'
-<?php
-
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration {
-    public function up(): void
-    {
-        if (! Schema::hasColumn('merchant_mobile_devices', 'removed_at')) {
-            Schema::table('merchant_mobile_devices', function (Blueprint $table) {
-                $table->timestamp('removed_at')->nullable();
-            });
-        }
-    }
-};
-PHP
-
-cat > "$stage/index.blade.php" <<'BLADE'
 @extends('layouts.app')
 
 @section('title', 'Mobile App')
@@ -175,7 +86,7 @@ cat > "$stage/index.blade.php" <<'BLADE'
         <div class="cp-hero-icon"><x-icon name="phone" /></div>
         <h2>CizPay for Android</h2>
         <p>Pair your merchant phone to receive payment alerts for eligible UPI orders.</p>
-        @if($apkAvailable)
+        @if(($apkAvailable ?? false) && \Illuminate\Support\Facades\Route::has('mobile-app.download'))
             <div class="cp-actions">
                 <a class="cp-button" href="{{ route('mobile-app.download') }}">Download APK</a>
                 <span>Version 8.5.12</span>
@@ -189,7 +100,7 @@ cat > "$stage/index.blade.php" <<'BLADE'
         <section class="cp-card">
             <h2>Install the app</h2>
             <ol class="cp-steps">
-                <li>Download the APK from this page and open it on your Android phone.</li>
+                <li>When an APK download is available, download it and open it on your Android phone.</li>
                 <li>Follow Android’s install prompts. Keep Google Play Protect enabled.</li>
                 <li>Open CizPay and enter your one-time pairing code.</li>
             </ol>
@@ -249,6 +160,7 @@ cat > "$stage/index.blade.php" <<'BLADE'
                                     <button class="cp-button" type="submit">Disconnect</button>
                                 </form>
                             @endif
+                            @if(\Illuminate\Support\Facades\Route::has('mobile-app.devices.remove'))
                             <details>
                                 <summary class="cp-button cp-danger"><x-icon name="trash" /> Remove</summary>
                                 <div class="cp-confirm">
@@ -260,6 +172,7 @@ cat > "$stage/index.blade.php" <<'BLADE'
                                     </form>
                                 </div>
                             </details>
+                            @endif
                         </div>
                     </div>
                 </li>
@@ -279,21 +192,3 @@ cat > "$stage/index.blade.php" <<'BLADE'
     </section>
 </div>
 @endsection
-BLADE
-
-patch --batch --forward --dry-run -p1 -i "$stage/mobile-app.patch"
-mkdir -p storage/app/private/cizpay database/migrations
-
-backup="$(mktemp -d storage/app/private/cizpay-mobile-backup.XXXXXX)"
-cp routes/web.php app/Http/Controllers/MobileDeviceController.php \
-   resources/views/mobile-app/index.blade.php "$backup/"
-printf 'Backup saved in %s\n' "$backup"
-
-install -m 644 "$stage/$migration" "database/migrations/$migration"
-"$php" artisan migrate --path="database/migrations/$migration" --force
-patch --batch --forward -p1 -i "$stage/mobile-app.patch"
-install -m 644 "$stage/index.blade.php" resources/views/mobile-app/index.blade.php
-"$php" artisan route:clear
-"$php" artisan view:clear
-"$php" artisan route:list --path=mobile-app
-)
