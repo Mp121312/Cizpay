@@ -16,7 +16,7 @@ class ConfirmPasswordController extends Controller
     public function confirm(Request $request)
     {
         $request->validate([
-            'password' => ['required'],
+            'password' => ['required', 'string'],
         ]);
 
         // Per-user rate limit: 5 attempts per minute to prevent brute-force.
