@@ -1125,6 +1125,13 @@
             font-size: 10px;
         }
     }
+@media(max-width:767px){
+.cizpay-dashboard-visual{display:block!important;margin:12px 0 0;max-width:340px}
+.cizpay-dashboard-visual svg{display:block;width:100%;height:auto}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+.cizpay-dashboard-visual{animation:cizpay-mobile-float 3s ease-in-out 2}
+}
 </style>
 
 
@@ -1245,6 +1252,23 @@
                 </div>
 
 
+                {{-- Decorative mobile payment illustration, no live data or controls --}}
+                <div class="cizpay-dashboard-visual" style="display:none" aria-hidden="true">
+                    <svg viewBox="0 0 320 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="18" y="20" width="118" height="72" rx="16" fill="#ffffff" fill-opacity=".14" stroke="#fff" stroke-opacity=".3"/>
+                        <rect x="40" y="33" width="40" height="40" rx="8" fill="#fff"/>
+                        <path d="M47 40h10v10H47zm17 0h10v10H64zM47 57h10v10H47zm17 0h4v4h-4zm6 6h4v4h-4z" fill="#4338ca"/>
+                        <path d="M91 45h30m-30 10h23m-23 10h16" stroke="#fff" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M143 56h31" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="4 5"/>
+                        <path d="m170 50 7 6-7 6" stroke="#c7d2fe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="189" y="12" width="110" height="80" rx="16" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".3"/>
+                        <path d="M207 75V39m0 36h75" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-linecap="round"/>
+                        <path d="m211 65 16-13 12 7 19-22 20-12" stroke="#86efac" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="278" cy="25" r="4" fill="#86efac"/>
+                        <circle cx="157" cy="20" r="13" fill="#22c55e"/>
+                        <path d="m151 20 4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 {{-- Today's Collection --}}
                 <div class="g97-new-banner-metric">
 
