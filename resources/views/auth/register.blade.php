@@ -303,7 +303,7 @@
             }
         }
     </style>
-<style>@media(max-width:767px){.heading{font-size:29px!important}.subheading{font-size:14px!important;line-height:1.55!important}.field-label,.login-line{font-size:13px!important}.field-input{font-size:16px!important;min-height:49px!important}.submit-button{font-size:15px!important;min-height:50px!important}.password-hint,.payment-note,.field-error,.footer,.alert{font-size:12px!important;line-height:1.5!important}} </style></head>
+<style>@media(max-width:767px){.heading{font-size:29px!important}.subheading{font-size:14px!important;line-height:1.55!important}.field-label,.login-line{font-size:13px!important}.field-input{font-size:16px!important;min-height:49px!important}.submit-button{font-size:15px!important;min-height:50px!important}.password-hint,.payment-note,.field-error,.footer,.alert{font-size:12px!important;line-height:1.5!important}} </style><style>@media(max-width:767px){.page{background:linear-gradient(150deg,#ecf7f5,#edf3f8)!important}.signup-card{border-radius:24px!important;border:1px solid #dce8ef!important;box-shadow:0 10px 28px #17395714!important}.heading{color:#103650!important}.submit-button{background:linear-gradient(135deg,#103650,#087e72)!important;box-shadow:0 7px 16px #10365025!important;border-radius:14px!important}.field-input{border-radius:13px!important;background:#f7fbfc!important}.payment-note{background:#e6f5ef!important;color:#145a49!important}.login-line a{color:#08715e!important}}</style></head>
 <body>
 <div class="page">
     <main class="signup-card">
