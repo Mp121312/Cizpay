@@ -1,0 +1,21 @@
+// Per-installation merchant mobile API. Device tokens are unique and revocable.
+Route::prefix('mobile/v1')->group(function () {
+    Route::post('pair', [MobileApiController::class, 'pair'])->middleware('throttle:10,1');
+    Route::middleware([AuthenticateMobileDevice::class, 'throttle:120,1'])->group(function () {
+        Route::get('dashboard', [MobileApiController::class, 'dashboard']);
+        Route::get('alerts', [MobileApiController::class, 'alerts']);
+        Route::post('alerts/{alert}/ack', [MobileApiController::class, 'acknowledge']);
+        Route::post('orders/{orderNo}/approve-utr', [MobileApiController::class, 'approveUtr']);
+        Route::post('orders/{orderNo}/reject-utr', [MobileApiController::class, 'rejectUtr']);
+        Route::post('orders/{orderNo}/recheck', [MobileApiController::class, 'recheck']);
+        Route::get('notifications', [MobileApiController::class, 'notifications']);
+        Route::post('notifications', [MobileApiController::class, 'storeNotification']);
+        Route::get('gmail/config', [MobileApiController::class, 'gmailConfig']);
+        Route::post('gmail/connect', [MobileApiController::class, 'gmailConnect']);
+        Route::get('gmail/status', [MobileApiController::class, 'gmailStatus']);
+        Route::post('gmail/sync', [MobileApiController::class, 'gmailSync']);
+        Route::post('gmail/disconnect', [MobileApiController::class, 'gmailDisconnect']);
+        Route::post('device/settings', [MobileApiController::class, 'deviceSettings']);
+        Route::post('device/heartbeat', [MobileApiController::class, 'heartbeat']);
+    });
+});

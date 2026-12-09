@@ -1,0 +1,35 @@
+1) Add this import near the other controller imports at the top of routes/web.php:
+
+use App\Http\Controllers\EmailVerificationController;
+
+2) Inside the existing Route::middleware('guest')->group(function () { ... });
+   keep the GET login and GET register routes, and replace the existing POST /register route
+   with the three OTP routes below. Add the verify GET route as well:
+
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->name('login');
+
+Route::post('/login', [AuthController::class, 'login'])
+    ->middleware('throttle:10,1');
+
+Route::get('/register', [AuthController::class, 'showRegister'])
+    ->name('register');
+
+// Registration sends an email OTP. The user account is created only after OTP verification.
+Route::post('/register', [EmailVerificationController::class, 'send'])
+    ->middleware('throttle:5,1');
+
+Route::get('/register/verify-email', [EmailVerificationController::class, 'show'])
+    ->name('register.verify-email');
+
+Route::post('/register/verify-email', [EmailVerificationController::class, 'verify'])
+    ->middleware('throttle:10,1')
+    ->name('register.verify-email.submit');
+
+Route::post('/register/resend-otp', [EmailVerificationController::class, 'resend'])
+    ->middleware('throttle:3,1')
+    ->name('register.resend-otp');
+
+3) Do not keep the old POST route to AuthController::register in parallel.
+   The GET route named 'register' stays the same, so the existing form action
+   action="{{ route('register') }}" continues to submit to /register by POST.
