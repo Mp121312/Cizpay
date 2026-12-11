@@ -213,16 +213,6 @@ class EmailVerificationController extends Controller
         $otp = (string) random_int(100000, 999999);
         $expiresAt = now()->addMinutes(self::OTP_TTL_MINUTES);
 
-        Cache::put(
-            $this->otpCacheKey($request, $email),
-            [
-                'hash' => Hash::make($otp),
-                'attempts' => 0,
-                'expires_at' => $expiresAt->timestamp,
-            ],
-            $expiresAt
-        );
-
         $appName = (string) config('app.name', 'Grow97 UPI Gateway');
 
         $message = "Hello {$pending['name']},\n\n"
@@ -233,17 +223,35 @@ class EmailVerificationController extends Controller
             . "Regards,\n{$appName}";
 
         try {
-            Mail::raw($message, function ($mail) use ($email, $appName) {
+            $mailer = config('mail.default');
+            if (in_array(config("mail.mailers.{$mailer}.transport"), ['log', 'array'], true)) {
+                throw new \RuntimeException('Registration requires a delivery mailer.');
+            }
+
+            $sent = Mail::raw($message, function ($mail) use ($email, $appName) {
                 $mail->to($email)->subject('Verify your email address - ' . $appName);
             });
+            if ($sent === null) {
+                throw new \RuntimeException('Registration email dispatch was cancelled.');
+            }
         } catch (Throwable $exception) {
-            Cache::forget($this->otpCacheKey($request, $email));
             report($exception);
 
             return back()->withErrors([
                 'email' => 'We could not send the verification email. Please check mail settings and try again.',
             ])->withInput($request->except(['password', 'password_confirmation', 'otp']));
         }
+
+        // Preserve the previous code and its attempt count if a resend fails.
+        Cache::put(
+            $this->otpCacheKey($request, $email),
+            [
+                'hash' => Hash::make($otp),
+                'attempts' => 0,
+                'expires_at' => $expiresAt->timestamp,
+            ],
+            $expiresAt
+        );
 
         RateLimiter::hit($emailIpKey, 600);
         RateLimiter::hit($cooldownKey, self::RESEND_COOLDOWN_SECONDS);
