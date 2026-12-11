@@ -1132,6 +1132,10 @@
 @media(max-width:767px) and (prefers-reduced-motion:no-preference){
 .cizpay-dashboard-visual{animation:cizpay-mobile-float 3s ease-in-out 2}
 }
+@media(max-width:767px){
+    .cp-meridian-desktop-stat{display:none!important;}
+    .cp-meridian-paid-stat{display:block!important;}
+}
 </style>
 
 
@@ -1377,7 +1381,7 @@
     <div class="g97-stats">
 
         {{-- Collected Today --}}
-        <div class="g97-stat g97-stat-green">
+        <div class="g97-stat g97-stat-green cp-meridian-desktop-stat">
 
             <div class="g97-stat-top">
                 <div class="g97-stat-label">
@@ -1423,6 +1427,15 @@
 
         </div>
 
+
+        <div class="g97-stat g97-stat-green cp-meridian-paid-stat" style="display:none">
+            <div class="g97-stat-top">
+                <div class="g97-stat-label">Paid orders</div>
+                <span class="g97-stat-icon"><x-icon name="check-circle" class="w-5 h-5" /></span>
+            </div>
+            <div class="g97-stat-value">{{ number_format($paidCount) }}</div>
+            <div class="g97-stat-hint">Successful payments</div>
+        </div>
 
         {{-- Pending --}}
         <div class="g97-stat g97-stat-orange">
