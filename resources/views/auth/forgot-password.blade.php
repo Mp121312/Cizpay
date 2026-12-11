@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Forgot Password | {{ config('app.name', 'UPI Gateway') }}</title>
+    <title>Forgot Password | CizPay</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
     <main class="card">
         <a href="{{ route('home') }}" class="brand">
             <span class="logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.1 2 4.8 13h6.1L9.9 22 19.2 10.8h-6.3L13.1 2Z"/></svg></span>
-            <span><span class="brand-title">UPI Gateway</span><span class="brand-sub">Grow97 Payment Platform</span></span>
+            <span><span class="brand-title">CizPay</span><span class="brand-sub">UPI Payment Gateway</span></span>
         </a>
 
         <div class="tag"><span class="dot"></span> ACCOUNT RECOVERY</div>
@@ -66,7 +66,7 @@
 
         <a href="{{ route('login') }}" class="back">← Back to login</a>
 
-        <footer class="foot"><span>© {{ date('Y') }} {{ config('app.name', 'UPI Gateway') }}</span><span>Secure account recovery</span></footer>
+        <footer class="foot"><span>© {{ date('Y') }} CizPay</span><span>Secure account recovery</span></footer>
     </main>
 </body>
 </html>
