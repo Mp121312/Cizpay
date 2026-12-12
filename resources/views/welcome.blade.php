@@ -67,6 +67,24 @@ body .bg-white button.btn.btn-primary:active {
 #features p,#how p,#pricing p{line-height:1.6}
 #features .mt-14{margin-top:25px!important}
 }
+
+
+/* CIZPAY_HOMEPAGE_MOBILE_POLISH_V1 */
+:root { --cp-brand: #4f46e5; }
+.cp-home-hero, .hero-card, section { scroll-margin-top: 5rem; }
+@keyframes cp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (max-width: 640px) {
+  body { overflow-x: hidden; }
+  .bg-white > section:first-of-type { min-height: auto; }
+  .bg-white h1 { font-size: clamp(2.15rem, 10vw, 3rem) !important; line-height: 1.08 !important; letter-spacing: -0.04em; }
+  .bg-white section .max-w-6xl { padding-left: 1rem; padding-right: 1rem; }
+  .bg-white a.btn, .bg-white button.btn { min-height: 48px; width: 100%; justify-content: center; }
+  .bg-white .grid { gap: 2rem; }
+  .bg-white .rounded-3xl, .bg-white .rounded-2xl { border-radius: 1.25rem; }
+  .bg-white img { max-width: 100%; height: auto; }
+  .bg-white section:first-of-type svg { animation: cp-float 4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 
 <div class="bg-white">
