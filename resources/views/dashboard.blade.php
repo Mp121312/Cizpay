@@ -1202,6 +1202,24 @@
  .cp-v3-welcome{padding-top:2px}
  .cp-v3-balance{margin-top:-2px}
 }
+
+/* CIZPAY_MOBILE_DASHBOARD_V4 */
+@media(max-width:767px){
+ .cp-v3-balance{min-height:320px;padding:22px 19px 18px;background:linear-gradient(90deg,rgba(9,17,70,.98) 0%,rgba(21,34,117,.92) 46%,rgba(36,37,139,.28) 100%),url('/images/cizpay-dashboard-hero-v4.webp') 68% center/cover no-repeat!important;box-shadow:0 18px 38px rgba(24,35,112,.28)!important}
+ .cp-v3-balance:after{display:none!important}
+ .cp-v3-balance-head{align-items:flex-start}
+ .cp-v3-balance .cp-v3-mode{display:flex!important;justify-self:auto;width:max-content!important;margin:0!important;background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(10px)}
+ .cp-v3-balance .cp-v3-mode a{min-width:42px!important;min-height:26px!important;padding:0 8px!important;color:#dfe5ff!important;font-size:9px!important}
+ .cp-v3-balance .cp-v3-mode a[aria-current=page]{background:#fff!important;color:#2238a5!important;box-shadow:none!important}
+ .cp-v3-balance>strong{margin-top:24px;font-size:36px}
+ .cp-v3-actions{margin-top:72px}
+ .cizpay-mobile-header{height:62px!important;padding:0 14px!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #e7ebf3!important;box-shadow:0 4px 16px rgba(23,35,67,.06)!important}
+ .cizpay-mobile-header [data-sidebar-toggle]{background:#172b67!important;color:#fff!important;width:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;border-radius:13px!important;box-shadow:0 7px 16px rgba(23,43,103,.18)!important}
+ .cp-mobile-nav{left:12px!important;right:12px!important;bottom:10px!important;padding:7px!important;border:1px solid #e0e5ef!important;border-radius:22px!important;background:rgba(255,255,255,.98)!important;box-shadow:0 14px 34px rgba(23,35,67,.2)!important}
+ .cp-mobile-nav a{min-height:54px!important;border-radius:14px!important;color:#69768a!important}
+ .cp-mobile-nav a.active{background:#edf0ff!important;color:#263fd3!important}
+ .cp-mobile-nav a.cp-create{margin-top:-16px!important;min-height:66px!important;border:5px solid #f5f7fb!important;border-radius:21px!important;background:linear-gradient(145deg,#263fd3,#5e4ee8)!important;box-shadow:0 9px 20px rgba(48,59,190,.3)!important}
+}
 </style>
 
 
@@ -1218,13 +1236,8 @@
             <a href="{{ route('settings') }}" class="cp-v3-profile" aria-label="Open settings"><x-icon name="shield" class="w-6 h-6" /></a>
         </div>
 
-        <div class="cp-v3-mode" aria-label="Payment environment">
-            <a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live</a>
-            <a href="{{ route('dashboard', ['environment' => 'sandbox']) }}" aria-current="{{ $isSandbox ? 'page' : 'false' }}">Sandbox</a>
-        </div>
-
         <article class="cp-v3-balance">
-            <div class="cp-v3-balance-head"><span>{{ $isSandbox ? 'Test collections today' : 'Collections today' }}</span><span class="cp-v3-secure"><x-icon name="check-circle" class="w-4 h-4" /> Secure</span></div>
+            <div class="cp-v3-balance-head"><span>{{ $isSandbox ? 'Test collections today' : 'Collections today' }}</span><div class="cp-v3-mode" aria-label="Payment environment"><a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live</a><a href="{{ route('dashboard', ['environment' => 'sandbox']) }}" aria-current="{{ $isSandbox ? 'page' : 'false' }}">Test</a></div></div>
             <strong>{{ $inr($stats['today_amount']) }}</strong>
             <p>{{ $stats['today_count'] }} successful payment{{ $stats['today_count'] == 1 ? '' : 's' }} today</p>
             <div class="cp-v3-actions">
