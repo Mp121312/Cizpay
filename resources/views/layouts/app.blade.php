@@ -1,6 +1,30 @@
 @extends('layouts.base')
 
 @section('body')
+
+<style>
+/* CIZPAY_RAZORPAY_DASHBOARD_SYSTEM_V1 */
+:root { --cp-ink:#102a43; --cp-navy:#123b52; --cp-teal:#0f9f86; --cp-purple:#6554d9; --cp-bg:#f4f8fb; }
+body:has(.cp-dashboard-shell) { background:var(--cp-bg); }
+.cp-dashboard-shell { color:var(--cp-ink); }
+.cp-dashboard-shell .cp-mobile-nav { display:none; }
+@media (max-width: 1023px) {
+  .cp-dashboard-shell { padding-bottom:88px; }
+  .cp-dashboard-shell main { padding-top:1rem !important; }
+  .cp-mobile-nav { position:fixed; display:grid !important; grid-template-columns:repeat(5,1fr); gap:4px; left:12px; right:12px; bottom:12px; z-index:60; padding:8px 6px; border:1px solid #dce8ee; border-radius:22px; background:rgba(255,255,255,.96); box-shadow:0 12px 30px rgba(16,42,67,.16); backdrop-filter:blur(14px); }
+  .cp-mobile-nav a { display:flex; min-height:58px; flex-direction:column; align-items:center; justify-content:center; gap:3px; border-radius:16px; color:#607487; font-size:10px; font-weight:800; text-decoration:none; }
+  .cp-mobile-nav a.active { color:var(--cp-teal); background:#e4f7f1; }
+  .cp-mobile-nav a.cp-create { margin-top:-24px; min-height:74px; border:6px solid var(--cp-bg); border-radius:24px; color:white; background:var(--cp-navy); box-shadow:0 8px 18px rgba(18,59,82,.26); font-size:11px; }
+  .cp-mobile-nav a.cp-create svg { width:25px; height:25px; }
+  .cp-mobile-nav svg { width:21px; height:21px; }
+  .cp-dashboard-shell aside { box-shadow:12px 0 32px rgba(16,42,67,.12); }
+}
+@media (min-width:1024px) {
+  .cp-dashboard-shell aside { border-right-color:#dce8ee !important; box-shadow:5px 0 22px rgba(16,42,67,.04); }
+  .cp-dashboard-shell aside .btn-primary { background:linear-gradient(135deg,var(--cp-teal),#0b8874) !important; border-color:var(--cp-teal) !important; box-shadow:0 8px 18px rgba(15,159,134,.18); }
+}
+</style>
+
 @php
     $user = auth()->user();
 
@@ -201,6 +225,15 @@
             </div>
         </div>
     </aside>
+
+
+    <nav class="cp-mobile-nav" aria-label="Quick navigation">
+        <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])><x-icon name="home" /><span>Home</span></a>
+        <a href="{{ route('orders.index') }}" @class(['active' => request()->routeIs('orders.*')])><x-icon name="receipt" /><span>Orders</span></a>
+        <a href="{{ route('orders.create') }}" class="cp-create"><x-icon name="plus" /><span>Create</span></a>
+        <a href="{{ route('accounts.index') }}" @class(['active' => request()->routeIs('accounts.*')])><x-icon name="qr" /><span>UPI</span></a>
+        <a href="{{ route('settings') }}" @class(['active' => request()->routeIs('settings*')])><x-icon name="key" /><span>Settings</span></a>
+    </nav>
 
     {{-- MAIN CONTENT --}}
     <div class="lg:pl-64 min-h-screen">
