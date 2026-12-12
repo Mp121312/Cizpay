@@ -1190,6 +1190,18 @@
  .cp-v3-metrics article:nth-child(2):before{background:#17a77f}.cp-v3-metrics article:nth-child(3):before{background:#ee9b31}
  .cp-v3-metrics span{grid-area:label;color:#526176;font-size:12px;font-weight:800}.cp-v3-metrics strong{grid-area:value;color:#17233f;font-size:20px;letter-spacing:-.03em}.cp-v3-metrics small{grid-area:hint;color:#8a96a8;font-size:10px}
 }
+
+/* CIZPAY_MOBILE_DASHBOARD_V3_1 */
+@media(max-width:767px){
+ body:has(.cp-v3-home){background:#f5f7fb!important}
+ body:has(.cp-v3-home) .cp-dashboard-shell{background:linear-gradient(180deg,#f8f9fd 0%,#f4f7fb 55%,#eef3f8 100%)!important}
+ .cizpay-mobile-header [data-sidebar-toggle]{width:46px!important;min-width:46px!important;max-width:46px!important;min-height:46px!important;padding:0!important;flex:0 0 46px!important;border-radius:14px!important}
+ .cp-v3-mode{display:flex!important;justify-self:end;width:max-content!important;gap:2px;padding:3px!important;border-radius:999px!important;box-shadow:none!important;background:#e9edf6!important;border-color:#dde3ee!important}
+ .cp-v3-mode a{flex:0 0 auto!important;min-width:54px;min-height:30px!important;padding:0 10px;border-radius:999px!important;font-size:10px!important}
+ .cp-v3-mode a[aria-current=page]{background:#263fd3!important;box-shadow:0 3px 8px rgba(38,63,211,.18)!important}
+ .cp-v3-welcome{padding-top:2px}
+ .cp-v3-balance{margin-top:-2px}
+}
 </style>
 
 
