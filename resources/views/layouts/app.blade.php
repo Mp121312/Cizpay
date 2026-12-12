@@ -75,7 +75,7 @@ body:has(.cp-dashboard-shell) { background:var(--cp-bg); }
 @endphp
 
 <div
-    class="min-h-screen cizpay-app-shell"
+    class="min-h-screen cizpay-app-shell cp-dashboard-shell"
     style="
         background-color: #f8faff;
         background-image:
