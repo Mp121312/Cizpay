@@ -1125,6 +1125,31 @@
             font-size: 10px;
         }
     }
+
+
+    /* CIZPAY_DASHBOARD_MOBILE_POLISH_V1 */
+    @media (max-width: 640px) {
+        .g97-dashboard { margin-top: 0; padding-bottom: 1rem; }
+        .g97-top-header { align-items: flex-start; flex-direction: column; padding: 15px; gap: 12px; }
+        .g97-top-header-actions, .g97-top-toolbar { width: 100%; flex-wrap: wrap; }
+        .g97-top-header-actions > *, .g97-top-toolbar > * { flex: 1 1 140px; }
+        .g97-top-action { width: 100%; min-height: 44px; }
+        .g97-top-heading { font-size: 20px; }
+        .g97-top-toolbar { align-items: stretch; }
+        .g97-top-switch { justify-content: center; width: 100%; }
+        .g97-top-switch a { flex: 1; min-height: 40px; }
+        .g97-top-mode { justify-content: center; min-height: 38px; }
+        .g97-new-banner { padding: 18px 16px; border-radius: 15px; }
+        .g97-dashboard .grid { gap: 12px; }
+        .g97-surface { border-radius: 14px; }
+        .g97-dashboard table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .g97-dashboard button, .g97-dashboard a { touch-action: manipulation; }
+        .g97-dashboard input, .g97-dashboard select { min-height: 44px; max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .g97-dashboard *, .g97-dashboard *::before, .g97-dashboard *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
 </style>
 
 
