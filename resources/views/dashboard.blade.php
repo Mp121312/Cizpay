@@ -1162,108 +1162,82 @@
     }
 
 
-/* CIZPAY_MOBILE_DASHBOARD_V5 — selected premium mobile concept */
-.cp-v3-home{display:none}
+/* CIZPAY_MOBILE_DASHBOARD_V6 — ZapUPI-inspired structure, CizPay brand */
+.cp-zap-home{display:none}
 @media(max-width:767px){
- :root{--cp-ink:#102958;--cp-muted:#63718a;--cp-line:#e4e8ef;--cp-blue:#175df5;--cp-green:#09a84f;--cp-warm:#f8f7f3}
- body:has(.cp-v3-home){
-  background:
-   radial-gradient(circle at 100% 5%,rgba(86,112,255,.10),transparent 25rem),
-   radial-gradient(circle at 0 88%,rgba(37,196,127,.055),transparent 24rem),
-   var(--cp-warm)!important;
- }
- body:has(.cp-v3-home)::before{
-  content:"";position:fixed;inset:74px 0 auto 34%;height:240px;pointer-events:none;opacity:.45;
-  background:repeating-radial-gradient(ellipse at 100% 0,transparent 0 35px,rgba(79,99,158,.09) 36px 37px,transparent 38px 54px);
-  mask-image:linear-gradient(90deg,transparent,#000 42%,transparent);
- }
- body:has(.cp-v3-home) .cp-dashboard-shell{background:transparent!important}
- .g97-dashboard{margin-top:0;color:var(--cp-ink)}
- .cp-v3-home{position:relative;z-index:1;display:grid;gap:14px;margin:0 0 18px;color:var(--cp-ink)}
- .g97-dashboard>.g97-top-area,.g97-dashboard>.g97-stats{display:none!important}
+ :root{--cz-navy:#0d2d55;--cz-blue:#0878c9;--cz-cyan:#21bfd0;--cz-green:#14a77b;--cz-bg:#edf4fb;--cz-line:#d9e4ef;--cz-text:#13233d;--cz-muted:#66768d}
+ body:has(.cp-zap-home){background:var(--cz-bg)!important}
+ body:has(.cp-zap-home) .cp-dashboard-shell{background:linear-gradient(180deg,#eef5fc 0%,#eaf2fa 100%)!important}
+ .g97-dashboard{margin:0;color:var(--cz-text)}
+ .g97-dashboard>.g97-top-area,.g97-dashboard>.g97-stats,.g97-dashboard>.g97-section-heading,.g97-dashboard>.g97-quick-grid,.g97-dashboard>.g97-panels,.g97-dashboard>.g97-footer{display:none!important}
+ .cp-zap-home{display:block;margin:0 0 16px}
 
- /* Compact product header */
- .cizpay-mobile-header{
-  height:64px!important;padding:0 14px!important;background:rgba(255,255,255,.94)!important;
-  border-bottom:1px solid rgba(220,225,234,.82)!important;box-shadow:0 5px 18px rgba(16,41,88,.055)!important;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
- }
- .cizpay-mobile-header img{max-height:38px!important;width:auto!important}
- .cizpay-mobile-header [data-sidebar-toggle]{
-  width:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;
-  padding:0!important;flex:0 0 42px!important;border:1px solid #e5e9f0!important;border-radius:13px!important;
-  background:#f5f7fa!important;color:var(--cp-ink)!important;box-shadow:0 4px 12px rgba(16,41,88,.07)!important
- }
+ /* ZapUPI-style compact header */
+ .cizpay-mobile-header{height:60px!important;padding:0 14px!important;background:#fff!important;border-bottom:1px solid #dce5ee!important;box-shadow:0 2px 8px rgba(15,45,80,.045)!important}
+ .cizpay-mobile-header img{max-height:37px!important;width:auto!important}
+ .cizpay-mobile-header [data-sidebar-toggle]{width:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;padding:0!important;flex:0 0 40px!important;border:1px solid #d7e2ec!important;border-radius:10px!important;background:#f7fafc!important;color:var(--cz-navy)!important;box-shadow:0 3px 8px rgba(15,45,80,.06)!important}
 
- /* Greeting */
- .cp-v3-welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px 7px}
- .cp-v3-eyebrow{display:none}
- .cp-v3-welcome h1{margin:0;color:var(--cp-ink);font-size:24px;line-height:1.16;font-weight:850;letter-spacing:-.045em}
- .cp-v3-welcome p{margin:5px 0 0;color:var(--cp-muted);font-size:11px;font-weight:650}
- .cp-v3-profile{
-  display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border:1px solid #d9eee2;border-radius:15px;
-  background:#eafaf1;color:var(--cp-green);box-shadow:0 7px 16px rgba(9,168,79,.08)
- }
+ .cp-zap-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 2px 12px}
+ .cp-zap-heading h1{margin:0;color:var(--cz-text);font-size:21px;line-height:1.2;font-weight:850;letter-spacing:-.035em}
+ .cp-zap-heading p{margin:4px 0 0;color:var(--cz-muted);font-size:11px;font-weight:600}
+ .cp-zap-account{display:flex;align-items:center;gap:8px;min-width:126px;padding:8px 9px;border:1px solid var(--cz-line);border-radius:11px;background:#fff;box-shadow:0 3px 9px rgba(15,45,80,.05)}
+ .cp-zap-account-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:linear-gradient(145deg,var(--cz-blue),var(--cz-cyan));color:#fff}
+ .cp-zap-account small{display:block;color:#8090a3;font-size:7px;font-weight:850;letter-spacing:.08em}
+ .cp-zap-account strong{display:block;margin-top:2px;color:var(--cz-text);font-size:10px;font-weight:850}
+ .cp-zap-switch{display:inline-flex;margin-left:auto;padding:4px 7px;border:1px solid #b8d5e7;border-radius:7px;color:var(--cz-blue);font-size:8px;font-weight:850;text-decoration:none}
 
- /* Main collection panel */
- .cp-v3-balance{
-  position:relative;isolation:isolate;overflow:hidden;min-height:278px;padding:20px 18px 17px;border:1px solid rgba(255,255,255,.09);
-  border-radius:25px;color:#fff;background:
-   linear-gradient(90deg,rgba(5,27,70,.99) 0%,rgba(10,49,104,.97) 49%,rgba(5,46,83,.65) 100%),
-   url('/images/cizpay-dashboard-hero-v4.webp') 72% center/cover no-repeat!important;
-  box-shadow:0 17px 34px rgba(16,41,88,.18)!important
- }
- .cp-v3-balance:before{content:"";position:absolute;z-index:-1;inset:auto -70px -120px 38%;height:220px;border-radius:50%;background:rgba(0,177,147,.34);filter:blur(14px)}
- .cp-v3-balance:after{display:none!important}
- .cp-v3-balance-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-size:15px;font-weight:800}
- .cp-v3-mode{display:flex!important;gap:2px;width:max-content!important;padding:3px!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;background:rgba(255,255,255,.14)!important;box-shadow:none!important;backdrop-filter:blur(10px)}
- .cp-v3-mode a{display:grid;place-items:center;min-width:47px;min-height:28px!important;padding:0 9px;border-radius:999px!important;color:#dfe8fa!important;font-size:10px!important;font-weight:850;text-decoration:none}
- .cp-v3-mode a[aria-current=page]{background:#fff!important;color:#183c7b!important;box-shadow:none!important}
- .cp-v3-balance>strong{position:relative;z-index:1;display:block;margin-top:23px;font-size:36px;line-height:1.05;font-weight:850;letter-spacing:-.055em}
- .cp-v3-balance>p{position:relative;z-index:1;margin:7px 0 0;color:#e0e8f7;font-size:12px;font-weight:650}
- .cp-v3-actions{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:9px;margin-top:41px}
- .cp-v3-actions a{display:flex;min-height:54px;flex-direction:row;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.10);color:#fff;font-size:11px;font-weight:850;text-decoration:none;backdrop-filter:blur(9px)}
- .cp-v3-actions a:first-child{background:#fff;color:#174cc3;border-color:#fff}
- .cp-v3-actions a:nth-child(3){display:none}
+ /* Live updates strip */
+ .cp-zap-live{overflow:hidden;margin-bottom:19px;border-radius:13px;background:linear-gradient(100deg,#102d4d,#243f61);color:#fff;box-shadow:0 8px 18px rgba(13,45,85,.16)}
+ .cp-zap-live-main{display:flex;align-items:center;gap:10px;padding:13px 14px 11px}
+ .cp-zap-live-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:10px;background:linear-gradient(145deg,#1767ff,#24a9df);color:#fff}
+ .cp-zap-live h2{margin:0;font-size:14px;font-weight:850}
+ .cp-zap-live p{margin:2px 0 0;color:#c8d5e4;font-size:10px}
+ .cp-zap-ticker{display:flex;gap:22px;overflow:hidden;padding:8px 13px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.10);color:#9fdbe4;font-size:9px;white-space:nowrap}
+ .cp-zap-ticker span:before{content:"●";margin-right:6px;color:#22c58b;font-size:7px}
 
- /* Single clean summary strip */
- .cp-v3-metrics{display:grid;grid-template-columns:1fr;gap:0}
- .cp-v3-metrics article{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "hint value";align-items:center;gap:3px 12px;padding:16px 17px;border:1px solid var(--cp-line);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 9px 22px rgba(16,41,88,.06)}
- .cp-v3-metrics article:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 5px 5px 0;background:var(--cp-blue)}
- .cp-v3-metrics article:nth-child(n+2){display:none}
- .cp-v3-metrics span{grid-area:label;color:#4d5d73;font-size:12px;font-weight:850}
- .cp-v3-metrics strong{grid-area:value;color:var(--cp-ink);font-size:20px;font-weight:850;letter-spacing:-.035em}
- .cp-v3-metrics small{grid-area:hint;color:#8b95a5;font-size:10px}
+ .cp-zap-label{display:flex;align-items:center;gap:8px;margin:0 1px 9px;color:#64748b;font-size:9px;font-weight:900;letter-spacing:.12em}
+ .cp-zap-label:after{content:"";height:1px;flex:1;background:#d5e0ea}
 
- /* Existing content below becomes a clean continuation */
- .g97-quick-grid,.g97-panels,.g97-footer,.g97-section-heading{display:none!important}
- .g97-recent{margin-top:18px!important;overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
- .g97-recent-header{padding:0 4px 11px!important;border:0!important}
- .g97-recent .g97-section-title{color:var(--cp-ink)!important;font-size:19px!important;letter-spacing:-.035em}
- .g97-recent .g97-section-subtitle{display:none!important}
- .g97-view-all{color:#174cc3!important;font-size:11px!important;font-weight:850!important}
- .g97-recent>div:not(.g97-recent-header),.g97-recent>section,.g97-recent>table{
-  border:1px solid var(--cp-line)!important;border-radius:19px!important;background:rgba(255,255,255,.94)!important;
-  box-shadow:0 10px 24px rgba(16,41,88,.055)!important
- }
+ /* Status cards: one column on mobile, like ZapUPI responsive */
+ .cp-zap-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+ .cp-zap-card{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:11px;min-height:82px;padding:13px 14px;border:1px solid var(--cz-line);border-radius:13px;background:#fff;box-shadow:0 5px 14px rgba(15,45,80,.06)}
+ .cp-zap-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:13px 13px 0 0;background:var(--accent)}
+ .cp-zap-card-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--accent)}
+ .cp-zap-card small{display:block;color:#75859b;font-size:8px;font-weight:900;letter-spacing:.07em}
+ .cp-zap-card strong{display:block;margin-top:3px;color:var(--cz-text);font-size:16px;font-weight:850}
+ .cp-zap-card p{margin:3px 0 0;color:#8794a6;font-size:9px}
+ .cp-zap-card-action{padding:5px 8px;border:1px solid color-mix(in srgb,var(--accent) 45%,white);border-radius:7px;color:var(--accent);font-size:8px;font-weight:850;text-decoration:none}
+ .cp-zap-blue{--accent:#3d63e8;--soft:#eef1ff}.cp-zap-teal{--accent:#11aa93;--soft:#e9faf6}.cp-zap-orange{--accent:#e69016;--soft:#fff6e5}.cp-zap-purple{--accent:#7759e7;--soft:#f2efff}.cp-zap-green{--accent:#5ebd1d;--soft:#effbe8}
 
- /* Bottom navigation */
- .cp-mobile-nav{
-  left:12px!important;right:12px!important;bottom:10px!important;padding:7px!important;border:1px solid rgba(220,225,234,.9)!important;
-  border-radius:21px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 14px 32px rgba(16,41,88,.16)!important;
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
- }
- .cp-mobile-nav a{min-height:53px!important;border-radius:14px!important;color:#63718a!important}
- .cp-mobile-nav a.active{background:#eef2ff!important;color:#174cc3!important}
- .cp-mobile-nav a.cp-create{margin-top:-11px!important;min-height:62px!important;border:4px solid var(--cp-warm)!important;border-radius:19px!important;background:#175df5!important;box-shadow:0 8px 18px rgba(23,93,245,.24)!important}
- main{padding-bottom:108px!important}
+ /* Analytics */
+ .cp-zap-analytics-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 1px 10px}
+ .cp-zap-range{display:flex;gap:3px;padding:3px;border:1px solid var(--cz-line);border-radius:9px;background:#fff}
+ .cp-zap-range span{padding:5px 8px;border-radius:6px;color:#748399;font-size:8px;font-weight:800}
+ .cp-zap-range span.active{background:var(--cz-navy);color:#fff}
+ .cp-zap-chart{margin-bottom:10px;overflow:hidden;border:1px solid var(--cz-line);border-radius:13px;background:#fff;box-shadow:0 5px 14px rgba(15,45,80,.055)}
+ .cp-zap-chart-head{display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-bottom:1px solid #e8eef4}
+ .cp-zap-chart-title{display:flex;align-items:center;gap:7px;color:var(--cz-text);font-size:10px;font-weight:900;letter-spacing:.03em}
+ .cp-zap-count{padding:4px 8px;border-radius:999px;background:#f0f4f8;color:#68788e;font-size:8px;font-weight:850}
+ .cp-zap-distribution{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:15px;padding:15px}
+ .cp-zap-donut{position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#16b77d 0 var(--paid),#f1b23b var(--paid) var(--pending),#e95050 var(--pending) 100%)}
+ .cp-zap-donut:after{content:"";position:absolute;inset:19px;border-radius:50%;background:#fff}
+ .cp-zap-donut-center{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;color:var(--cz-text);font-size:16px;font-weight:900}
+ .cp-zap-donut-center small{display:block;color:#8a98a9;font-size:7px}
+ .cp-zap-legend{display:grid;gap:9px}.cp-zap-legend div{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:7px;color:#708096;font-size:9px}.cp-zap-legend i{width:7px;height:7px;border-radius:50%;background:var(--dot)}.cp-zap-legend b{color:var(--cz-text);font-size:11px}
+ .cp-zap-amount{padding:15px}
+ .cp-zap-amount-total{margin-bottom:13px;color:var(--cz-text);font-size:24px;font-weight:900;letter-spacing:-.04em}
+ .cp-zap-bar{display:flex;height:10px;overflow:hidden;border-radius:999px;background:#eef2f6}.cp-zap-bar i:nth-child(1){background:#16b77d}.cp-zap-bar i:nth-child(2){background:#f1b23b}.cp-zap-bar i:nth-child(3){background:#e95050}
+ .cp-zap-amount-rows{display:grid;gap:8px;margin-top:13px}.cp-zap-amount-rows div{display:flex;align-items:center;justify-content:space-between;color:#718096;font-size:9px}.cp-zap-amount-rows b{color:var(--cz-text);font-size:11px}
+
+ /* Recent orders continues as a clean ZapUPI panel */
+ .g97-recent{margin-top:18px!important;overflow:hidden;border:1px solid var(--cz-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:0 5px 14px rgba(15,45,80,.055)!important}
+ .g97-recent-header{padding:12px 13px!important;border-bottom:1px solid #e8eef4!important}
+ .g97-recent .g97-section-title{font-size:12px!important;color:var(--cz-text)!important}.g97-recent .g97-section-subtitle{font-size:9px!important}.g97-view-all{color:var(--cz-blue)!important;font-size:9px!important}
+ .cp-mobile-nav{display:none!important}
+ main{padding-bottom:28px!important}
 }
 @media(max-width:370px){
- .cp-v3-welcome h1{font-size:22px}.cp-v3-balance{min-height:264px;padding-inline:16px}.cp-v3-balance>strong{font-size:33px}
- .cp-v3-actions{margin-top:36px}.cp-v3-metrics article{padding-inline:14px}.cp-v3-metrics strong{font-size:18px}
-}
-@media(prefers-reduced-motion:reduce){
- .cp-v3-home *{scroll-behavior:auto!important;transition:none!important}
+ .cp-zap-heading{display:block}.cp-zap-account{margin-top:10px;width:100%}.cp-zap-heading h1{font-size:20px}.cp-zap-distribution{grid-template-columns:84px 1fr}.cp-zap-donut{width:80px;height:80px}
 }
 
 </style>
@@ -1271,35 +1245,87 @@
 
 <div class="g97-dashboard">
 
-    {{-- CIZPAY_MOBILE_DASHBOARD_V3: page-specific mobile redesign --}}
-    <section class="cp-v3-home" aria-label="Mobile merchant overview">
-        <div class="cp-v3-welcome">
+    {{-- CIZPAY_MOBILE_DASHBOARD_V6: ZapUPI-inspired mobile structure --}}
+    <section class="cp-zap-home" aria-label="Mobile account overview">
+        <div class="cp-zap-heading">
             <div>
-                <span class="cp-v3-eyebrow">PAYMENT OVERVIEW</span>
-                <h1>{{ $greeting }}, {{ $firstName }}</h1>
-                <p>{{ now()->format('l, d M') }} · Merchant workspace</p>
+                <h1>Account Overview</h1>
+                <p>Welcome back! Here's what's happening today</p>
             </div>
-            <a href="{{ route('settings') }}" class="cp-v3-profile" aria-label="Open settings"><x-icon name="shield" class="w-6 h-6" /></a>
+            <div class="cp-zap-account">
+                <span class="cp-zap-account-icon"><x-icon name="banknotes" class="w-4 h-4" /></span>
+                <span><small>ACCOUNT</small><strong>{{ $isSandbox ? 'Test Account' : 'Main Account' }}</strong></span>
+                <a class="cp-zap-switch" href="{{ route('dashboard', ['environment' => $isSandbox ? 'live' : 'sandbox']) }}">Switch</a>
+            </div>
         </div>
 
-        <article class="cp-v3-balance">
-            <div class="cp-v3-balance-head"><span>{{ $isSandbox ? 'Test collections today' : 'Collections today' }}</span><div class="cp-v3-mode" aria-label="Payment environment"><a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live</a><a href="{{ route('dashboard', ['environment' => 'sandbox']) }}" aria-current="{{ $isSandbox ? 'page' : 'false' }}">Test</a></div></div>
-            <strong>{{ $inr($stats['today_amount']) }}</strong>
-            <p>{{ $stats['today_count'] }} successful payment{{ $stats['today_count'] == 1 ? '' : 's' }} today</p>
-            <div class="cp-v3-actions">
-                @if (! $isSandbox)
-                    <a href="{{ route('orders.create') }}"><x-icon name="plus" class="w-5 h-5" /><span>Create link</span></a>
-                @endif
-                <a href="{{ route('orders.index', ['environment' => $environment]) }}"><x-icon name="receipt" class="w-5 h-5" /><span>Orders</span></a>
-                <a href="{{ route('accounts.index') }}"><x-icon name="qr" class="w-5 h-5" /><span>UPI</span></a>
+        <section class="cp-zap-live" aria-label="Live status updates">
+            <div class="cp-zap-live-main">
+                <span class="cp-zap-live-icon"><x-icon name="chart" class="w-5 h-5" /></span>
+                <div><h2>Live Status Updates</h2><p>Real-time payment notifications</p></div>
             </div>
-        </article>
+            <div class="cp-zap-ticker"><span>UPI collections running normally</span><span>Payments update automatically</span><span>Secure merchant workspace</span></div>
+        </section>
 
-        <div class="cp-v3-metrics">
-            <article><span>Total collected</span><strong>{{ $inr($stats['total_amount']) }}</strong><small>All successful payments</small></article>
-            <article><span>Paid orders</span><strong>{{ number_format($paidCount) }}</strong><small>Completed transactions</small></article>
-            <article><span>Pending</span><strong>{{ number_format($pendingCount) }}</strong><small>Awaiting confirmation</small></article>
+        <div class="cp-zap-label">SYSTEM STATUS</div>
+        <div class="cp-zap-grid">
+            <article class="cp-zap-card cp-zap-blue">
+                <span class="cp-zap-card-icon"><x-icon name="settings" class="w-5 h-5" /></span>
+                <div><small>API STATUS</small><strong>Live</strong><p>Payment API is operational</p></div>
+                <a class="cp-zap-card-action" href="{{ route('settings') }}">Settings</a>
+            </article>
+            <article class="cp-zap-card cp-zap-teal">
+                <span class="cp-zap-card-icon"><x-icon name="banknotes" class="w-5 h-5" /></span>
+                <div><small>COLLECTED TODAY</small><strong>{{ $inr($stats['today_amount']) }}</strong><p>{{ $stats['today_count'] }} successful payment{{ $stats['today_count'] == 1 ? '' : 's' }}</p></div>
+                <a class="cp-zap-card-action" href="{{ route('orders.index', ['environment' => $environment]) }}">View</a>
+            </article>
+            <article class="cp-zap-card cp-zap-green">
+                <span class="cp-zap-card-icon"><x-icon name="check-circle" class="w-5 h-5" /></span>
+                <div><small>ACCOUNT STATUS</small><strong>Active</strong><p>Main merchant account</p></div>
+                <a class="cp-zap-card-action" href="{{ route('settings') }}">Manage</a>
+            </article>
+            <article class="cp-zap-card cp-zap-purple">
+                <span class="cp-zap-card-icon"><x-icon name="chart" class="w-5 h-5" /></span>
+                <div><small>TOTAL COLLECTED</small><strong>{{ $inr($stats['total_amount']) }}</strong><p>All successful payments</p></div>
+                @if (! $isSandbox)<a class="cp-zap-card-action" href="{{ route('orders.create') }}">Create link</a>@endif
+            </article>
+            <article class="cp-zap-card cp-zap-orange">
+                <span class="cp-zap-card-icon"><x-icon name="clock" class="w-5 h-5" /></span>
+                <div><small>PENDING ORDERS</small><strong>{{ number_format($pendingCount) }}</strong><p>Waiting for confirmation</p></div>
+                <a class="cp-zap-card-action" href="{{ route('orders.index', ['environment' => $environment, 'status' => 'pending']) }}">Review</a>
+            </article>
         </div>
+
+        <div class="cp-zap-analytics-head">
+            <div class="cp-zap-label" style="margin:0;flex:1">ORDER ANALYTICS</div>
+            <div class="cp-zap-range" aria-label="Analytics range"><span>Today</span><span>Yesterday</span><span class="active">This Week</span></div>
+        </div>
+
+        @php
+            $orderTotal = max($paidCount + $pendingCount, 1);
+            $paidArc = max(3, min(95, ($paidCount / $orderTotal) * 100));
+            $pendingArc = max($paidArc + 2, min(98, (($paidCount + $pendingCount) / $orderTotal) * 100));
+        @endphp
+        <section class="cp-zap-chart">
+            <div class="cp-zap-chart-head"><span class="cp-zap-chart-title"><x-icon name="chart" class="w-4 h-4" /> ORDERS DISTRIBUTION</span><span class="cp-zap-count">{{ number_format($paidCount + $pendingCount) }} orders</span></div>
+            <div class="cp-zap-distribution">
+                <div class="cp-zap-donut" style="--paid:{{ $paidArc }}%;--pending:{{ $pendingArc }}%"><span class="cp-zap-donut-center">{{ number_format($paidCount + $pendingCount) }}<small>TOTAL</small></span></div>
+                <div class="cp-zap-legend">
+                    <div><i style="--dot:#16b77d"></i><span>SUCCESS</span><b>{{ number_format($paidCount) }}</b></div>
+                    <div><i style="--dot:#f1b23b"></i><span>PENDING</span><b>{{ number_format($pendingCount) }}</b></div>
+                    <div><i style="--dot:#e95050"></i><span>REVIEW</span><b>{{ number_format($reviewCount) }}</b></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cp-zap-chart">
+            <div class="cp-zap-chart-head"><span class="cp-zap-chart-title"><x-icon name="banknotes" class="w-4 h-4" /> AMOUNT BREAKDOWN</span><span class="cp-zap-count">{{ now()->format('d M') }}</span></div>
+            <div class="cp-zap-amount">
+                <div class="cp-zap-amount-total">{{ $inr($stats['total_amount']) }}</div>
+                <div class="cp-zap-bar"><i style="width:72%"></i><i style="width:20%"></i><i style="width:8%"></i></div>
+                <div class="cp-zap-amount-rows"><div><span>Collected today</span><b>{{ $inr($stats['today_amount']) }}</b></div><div><span>Successful orders</span><b>{{ number_format($paidCount) }}</b></div><div><span>Success rate</span><b>{{ ($stats['success_rate'] ?? null) === null ? '—' : $stats['success_rate'].'%' }}</b></div></div>
+            </div>
+        </section>
     </section>
 
 
