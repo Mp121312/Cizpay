@@ -1161,46 +1161,73 @@
         .g97-dashboard *, .g97-dashboard *::before, .g97-dashboard *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 
+
+/* CIZPAY_MOBILE_DASHBOARD_V3 */
+.cp-v3-home{display:none}
+@media(max-width:767px){
+ .cp-v3-home{display:grid;gap:14px;margin:0 0 22px;color:#17233f}
+ .g97-dashboard>.g97-top-area,.g97-dashboard>.g97-stats{display:none!important}
+ .cp-v3-welcome{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 2px}
+ .cp-v3-eyebrow{color:#5265d8;font-size:10px;font-weight:900;letter-spacing:.14em}
+ .cp-v3-welcome h1{margin:5px 0 3px;font-size:27px;line-height:1.12;font-weight:850;letter-spacing:-.04em;color:#16223c}
+ .cp-v3-welcome p{margin:0;color:#718096;font-size:12px;font-weight:650}
+ .cp-v3-profile{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:17px;background:#fff;color:#5164dc;border:1px solid #dfe5f1;box-shadow:0 8px 18px rgba(28,43,76,.08)}
+ .cp-v3-mode{display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid #dfe5ee;border-radius:15px;background:#fff;box-shadow:0 5px 16px rgba(27,44,74,.05)}
+ .cp-v3-mode a{display:grid;place-items:center;min-height:44px;border-radius:11px;color:#68778d;font-size:13px;font-weight:800;text-decoration:none}
+ .cp-v3-mode a[aria-current=page]{background:#233ccf;color:#fff;box-shadow:0 6px 14px rgba(35,60,207,.22)}
+ .cp-v3-balance{position:relative;overflow:hidden;padding:22px 19px 18px;border-radius:26px;background:linear-gradient(145deg,#16286e 0%,#2945db 58%,#7358e7 100%);color:#fff;box-shadow:0 18px 34px rgba(42,57,155,.25)}
+ .cp-v3-balance:after{content:"";position:absolute;width:190px;height:190px;right:-105px;top:-95px;border-radius:50%;background:rgba(255,255,255,.09);box-shadow:0 0 0 28px rgba(255,255,255,.045)}
+ .cp-v3-balance-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#dce3ff;font-size:12px;font-weight:750}
+ .cp-v3-secure{display:inline-flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font-size:10px}
+ .cp-v3-balance>strong{position:relative;z-index:1;display:block;margin-top:10px;font-size:34px;line-height:1.1;letter-spacing:-.05em}
+ .cp-v3-balance>p{position:relative;z-index:1;margin:6px 0 0;color:#dfe5ff;font-size:12px}
+ .cp-v3-actions{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+ .cp-v3-actions a{display:flex;min-height:62px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.11);color:#fff;font-size:10px;font-weight:800;text-decoration:none;backdrop-filter:blur(8px)}
+ .cp-v3-actions a:first-child{background:#fff;color:#213681}
+ .cp-v3-metrics{display:grid;grid-template-columns:1fr;gap:10px}
+ .cp-v3-metrics article{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "hint value";align-items:center;gap:2px 12px;padding:16px 17px;border:1px solid #dfe6ef;border-radius:18px;background:#fff;box-shadow:0 7px 18px rgba(25,43,75,.055)}
+ .cp-v3-metrics article:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:#5368e5}
+ .cp-v3-metrics article:nth-child(2):before{background:#17a77f}.cp-v3-metrics article:nth-child(3):before{background:#ee9b31}
+ .cp-v3-metrics span{grid-area:label;color:#526176;font-size:12px;font-weight:800}.cp-v3-metrics strong{grid-area:value;color:#17233f;font-size:20px;letter-spacing:-.03em}.cp-v3-metrics small{grid-area:hint;color:#8a96a8;font-size:10px}
+}
 </style>
 
 
 <div class="g97-dashboard">
 
-    {{-- Original CizPay mobile dashboard, uses existing real merchant stats --}}
-    <section class="cp-meridian-home" style="display:none" aria-label="Mobile payment overview">
-        <div class="cp-meridian-greeting">
-            <div><p>CizPay merchant workspace</p><h1>{{ $greeting }}, {{ $firstName }}</h1></div>
-            <span aria-hidden="true" style="width:44px;height:44px;display:grid;place-items:center;border-radius:15px;background:#fff;color:#087c72;border:1px solid #dce8ef"><x-icon name="shield" class="w-6 h-6" /></span>
+    {{-- CIZPAY_MOBILE_DASHBOARD_V3: page-specific mobile redesign --}}
+    <section class="cp-v3-home" aria-label="Mobile merchant overview">
+        <div class="cp-v3-welcome">
+            <div>
+                <span class="cp-v3-eyebrow">PAYMENT OVERVIEW</span>
+                <h1>{{ $greeting }}, {{ $firstName }}</h1>
+                <p>{{ now()->format('l, d M') }} · Merchant workspace</p>
+            </div>
+            <a href="{{ route('settings') }}" class="cp-v3-profile" aria-label="Open settings"><x-icon name="shield" class="w-6 h-6" /></a>
         </div>
-        <div class="cp-meridian-switch" aria-label="Payment environment">
-            <a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live payments</a>
+
+        <div class="cp-v3-mode" aria-label="Payment environment">
+            <a href="{{ route('dashboard', ['environment' => 'live']) }}" aria-current="{{ ! $isSandbox ? 'page' : 'false' }}">Live</a>
             <a href="{{ route('dashboard', ['environment' => 'sandbox']) }}" aria-current="{{ $isSandbox ? 'page' : 'false' }}">Sandbox</a>
         </div>
-        <div class="cp-meridian-hero">
-            <div class="cp-meridian-hero-top">
-                <div>
-                    <div class="cp-meridian-caption">{{ $isSandbox ? 'Simulated today' : 'Collected today' }}</div>
-                    <div class="cp-meridian-amount">{{ $inr($stats['today_amount']) }}</div>
-                    <div class="cp-meridian-hint">{{ $stats['today_count'] }} payments · {{ now()->format('d M') }}</div>
-                </div>
-                <svg class="cp-meridian-hero-art" aria-hidden="true" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="55" cy="55" r="49" fill="#ffffff" fill-opacity=".09"/>
-                    <rect x="14" y="26" width="66" height="45" rx="10" fill="#b0e9df"/>
-                    <rect x="20" y="33" width="16" height="14" rx="4" fill="#0a4350"/>
-                    <path d="M23 53h29m-29 7h19" stroke="#0a4350" stroke-width="3" stroke-linecap="round"/>
-                    <rect x="57" y="42" width="37" height="53" rx="9" fill="#fff" stroke="#9bdcd3" stroke-width="2"/>
-                    <rect x="62" y="49" width="27" height="34" rx="4" fill="#e3f6f1"/>
-                    <path d="M66 54h8v8h-8zm12 0h8v8h-8zm-12 12h8v8h-8zm12 0h4v4h-4zm4 4h4v4h-4z" fill="#0a4350"/>
-                    <circle cx="90" cy="27" r="13" fill="#28c7a1"/>
-                    <path d="m84 27 4 4 8-8" stroke="#0a4350" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <div class="cp-meridian-actions">
+
+        <article class="cp-v3-balance">
+            <div class="cp-v3-balance-head"><span>{{ $isSandbox ? 'Test collections today' : 'Collections today' }}</span><span class="cp-v3-secure"><x-icon name="check-circle" class="w-4 h-4" /> Secure</span></div>
+            <strong>{{ $inr($stats['today_amount']) }}</strong>
+            <p>{{ $stats['today_count'] }} successful payment{{ $stats['today_count'] == 1 ? '' : 's' }} today</p>
+            <div class="cp-v3-actions">
                 @if (! $isSandbox)
-                    <a href="{{ route('orders.create') }}"><x-icon name="plus" class="w-5 h-5" /> Create link</a>
+                    <a href="{{ route('orders.create') }}"><x-icon name="plus" class="w-5 h-5" /><span>Create link</span></a>
                 @endif
-                <a href="{{ route('orders.index', ['environment' => $environment]) }}"><x-icon name="receipt" class="w-5 h-5" /> Transactions</a>
+                <a href="{{ route('orders.index', ['environment' => $environment]) }}"><x-icon name="receipt" class="w-5 h-5" /><span>Orders</span></a>
+                <a href="{{ route('accounts.index') }}"><x-icon name="qr" class="w-5 h-5" /><span>UPI</span></a>
             </div>
+        </article>
+
+        <div class="cp-v3-metrics">
+            <article><span>Total collected</span><strong>{{ $inr($stats['total_amount']) }}</strong><small>All successful payments</small></article>
+            <article><span>Paid orders</span><strong>{{ number_format($paidCount) }}</strong><small>Completed transactions</small></article>
+            <article><span>Pending</span><strong>{{ number_format($pendingCount) }}</strong><small>Awaiting confirmation</small></article>
         </div>
     </section>
 
