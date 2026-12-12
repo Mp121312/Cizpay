@@ -23,6 +23,20 @@ body:has(.cp-dashboard-shell) { background:var(--cp-bg); }
   .cp-dashboard-shell aside { border-right-color:#dce8ee !important; box-shadow:5px 0 22px rgba(16,42,67,.04); }
   .cp-dashboard-shell aside .btn-primary { background:linear-gradient(135deg,var(--cp-teal),#0b8874) !important; border-color:var(--cp-teal) !important; box-shadow:0 8px 18px rgba(15,159,134,.18); }
 }
+
+/* CIZPAY_DASHBOARD_SECTIONS_V1 */
+.cp-dashboard-shell .card,.cp-dashboard-shell [class*="rounded-xl"],.cp-dashboard-shell [class*="rounded-2xl"]{border-color:#dce8ee;box-shadow:0 8px 24px rgba(16,42,67,.06);}
+.cp-dashboard-shell .card{background:#fff;border-radius:20px;}
+.cp-dashboard-shell table{border-collapse:separate;border-spacing:0;width:100%;overflow:hidden;border:1px solid #e2ebf0;border-radius:16px;background:#fff;}
+.cp-dashboard-shell thead{background:#f1f7f8;color:#587082;}
+.cp-dashboard-shell th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:.85rem 1rem;text-align:left;}
+.cp-dashboard-shell td{padding:.9rem 1rem;border-top:1px solid #edf2f5;color:#243b53;}
+.cp-dashboard-shell input,.cp-dashboard-shell select,.cp-dashboard-shell textarea{border:1px solid #d7e3e9;border-radius:12px;min-height:44px;background:#fff;transition:border-color .2s,box-shadow .2s;}
+.cp-dashboard-shell input:focus,.cp-dashboard-shell select:focus,.cp-dashboard-shell textarea:focus{border-color:var(--cp-teal);box-shadow:0 0 0 4px rgba(15,159,134,.12);outline:none;}
+.cp-dashboard-shell .btn{border-radius:12px;font-weight:800;min-height:44px;}
+.cp-dashboard-shell .btn-primary{background:linear-gradient(135deg,var(--cp-teal),#087e70);border-color:var(--cp-teal);box-shadow:0 8px 18px rgba(15,159,134,.16);}
+.cp-dashboard-shell .badge,.cp-dashboard-shell [class*="badge"]{border-radius:999px;font-weight:800;}
+@media(max-width:1023px){.cp-dashboard-shell main{padding-left:1rem!important;padding-right:1rem!important}.cp-dashboard-shell table{display:block;overflow-x:auto;white-space:nowrap}.cp-dashboard-shell td,.cp-dashboard-shell th{padding:.75rem .8rem}.cp-dashboard-shell .btn{width:100%}}
 </style>
 
 @php
