@@ -37,6 +37,27 @@ body:has(.cp-dashboard-shell) { background:var(--cp-bg); }
 .cp-dashboard-shell .btn-primary{background:linear-gradient(135deg,var(--cp-teal),#087e70);border-color:var(--cp-teal);box-shadow:0 8px 18px rgba(15,159,134,.16);}
 .cp-dashboard-shell .badge,.cp-dashboard-shell [class*="badge"]{border-radius:999px;font-weight:800;}
 @media(max-width:1023px){.cp-dashboard-shell main{padding-left:1rem!important;padding-right:1rem!important}.cp-dashboard-shell table{display:block;overflow-x:auto;white-space:nowrap}.cp-dashboard-shell td,.cp-dashboard-shell th{padding:.75rem .8rem}.cp-dashboard-shell .btn{width:100%}}
+
+/* CIZPAY_MOBILE_VISUAL_REFRESH_V2 */
+@media(max-width:1023px){
+ body:has(.cp-dashboard-shell){background:#eef5f8!important;color:#123b52;}
+ .cp-dashboard-shell{background:linear-gradient(180deg,#eef7fb 0%,#f7fbfc 58%,#edf5f7 100%)!important;}
+ .cp-dashboard-shell .cizpay-main-wrap{background:transparent!important;}
+ .cp-dashboard-shell main{padding-top:1.25rem!important;padding-bottom:1.5rem!important;}
+ .cp-dashboard-shell main>div:first-child{margin-bottom:1.25rem!important;}
+ .cp-dashboard-shell main h1{font-size:1.75rem!important;line-height:1.15!important;color:#102a43!important;letter-spacing:-.03em;}
+ .cp-dashboard-shell main h2{font-size:1.25rem!important;color:#123b52!important;}
+ .cp-dashboard-shell main p{line-height:1.5;}
+ .cp-dashboard-shell .card,.cp-dashboard-shell [class*="rounded-xl"],.cp-dashboard-shell [class*="rounded-2xl"]{border-radius:20px!important;background:#fff!important;box-shadow:0 8px 22px rgba(18,59,82,.08)!important;}
+ .cp-dashboard-shell .btn{min-height:48px!important;font-size:.95rem!important;}
+ .cp-dashboard-shell input,.cp-dashboard-shell select,.cp-dashboard-shell textarea{min-height:48px!important;font-size:16px!important;}
+ .cp-dashboard-shell .cp-mobile-nav{left:10px;right:10px;bottom:10px;padding:7px 5px;border-radius:24px;background:rgba(255,255,255,.98);box-shadow:0 12px 32px rgba(18,59,82,.2);}
+ .cp-dashboard-shell .cp-mobile-nav a{min-height:56px;font-size:11px;color:#617487;}
+ .cp-dashboard-shell .cp-mobile-nav a.active{background:#dff7ef;color:#087e70;}
+ .cp-dashboard-shell .cp-mobile-nav a.cp-create{min-height:72px;background:linear-gradient(145deg,#123b52,#0b5369);border-color:#eef5f8;box-shadow:0 10px 22px rgba(18,59,82,.3);}
+ .cp-dashboard-shell table{font-size:.88rem;border-radius:16px!important;}
+ .cp-dashboard-shell .grid{gap:1rem!important;}
+}
 </style>
 
 @php
