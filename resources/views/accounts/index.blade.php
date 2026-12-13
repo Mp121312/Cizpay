@@ -5,14 +5,15 @@
 
 @push('head')
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =========================================================
    GROW97 — PREMIUM UPI ACCOUNTS
    Compact dashboard design system
 ========================================================= */
 
 .accounts-page {
-    --purple: #6248c5;
-    --purple-dark: #5039ae;
+    --purple: #0f8f7a;
+    --purple-dark: #087865;
     --text: #273249;
     --muted: #818b9d;
     --border: #e9e8ef;
@@ -214,7 +215,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
     flex-shrink: 0;
     border-radius: 9px;
     color: #6049c8;
-    background: #eeeaff;
+    background: #e7f8f3;
 }
 
 .accounts-hero-stat:nth-child(2) .accounts-hero-stat-icon {
@@ -396,7 +397,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
     border: 1px solid #e3defe;
     border-radius: 10px;
     color: #614bc7;
-    background: #f0edff;
+    background: #eaf9f5;
 }
 
 .accounts-section-heading-icon svg {
@@ -428,7 +429,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
     border: 1px solid #d7cffb;
     border-radius: 9px;
     color: #5943bf;
-    background: #f0edff;
+    background: #eaf9f5;
     font-size: 12px;
     font-weight: 850;
 }
@@ -805,7 +806,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
 }
 
 .account-detail-value.official {
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 /* =========================================================
@@ -852,7 +853,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
     width: 17px;
     height: 17px;
     flex-shrink: 0;
-    color: #6248c5;
+    color: #0f8f7a;
 }
 
 .account-tool-trigger > svg {
@@ -866,11 +867,11 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
 .account-tool-trigger[aria-expanded="true"] {
     border-color: #a69be8;
     color: #493bc8;
-    background: #f4f1ff;
+    background: #e7f8f3;
 }
 
 .account-tool-trigger[aria-expanded="true"] > svg {
-    color: #5145dc;
+    color: #0f9f86;
     transform: rotate(180deg);
 }
 
@@ -913,7 +914,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
 .account-panel-title svg {
     width: 18px;
     height: 18px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 /* =========================================================
@@ -1081,7 +1082,7 @@ main:has(.accounts-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 
     height: 58px;
     margin: 0 auto 13px;
     border-radius: 17px;
-    color: #6248c5;
+    color: #0f8f7a;
     background: #f0ecff;
 }
 
