@@ -5,6 +5,7 @@
 
 @section('content')
 <style>
+/* CIZPAY_MOBILE_APP_VISUAL_SYSTEM_V2 */
 .cp-app {
     max-width: 68rem; margin-inline: auto; color: #18223a;
     display: grid; gap: 1rem;
@@ -14,8 +15,8 @@
 .cp-app p { line-height: 1.55; }
 .cp-hero {
     color: white; border-radius: 1.35rem; padding: clamp(1.35rem,5vw,2.4rem);
-    background: radial-gradient(ellipse at 100% 0%, #4651b8, transparent 58%),
-                linear-gradient(130deg,#151e43,#302673);
+    background: radial-gradient(ellipse at 100% 0%, #0f9f86, transparent 58%),
+                linear-gradient(130deg,#102a43,#0d5260);
     display: grid; gap: 1rem;
 }
 .cp-hero h2 { font-size: clamp(1.7rem,5vw,2.5rem); line-height: 1.1; }
@@ -34,9 +35,9 @@
     border-radius: .75rem; font-weight: 650; text-decoration: none;
     background: white; color: #202b47; cursor: pointer;
 }
-.cp-primary { color: white; background: #4438ca; border-color: #4438ca; }
-.cp-hero .cp-button { color: #292264; }
-.cp-link { color: #4338ca; text-decoration: underline; text-underline-offset: .17em; }
+.cp-primary { color: white; background: #0f9f86; border-color: #0f9f86; }
+.cp-hero .cp-button { color: #123b52; }
+.cp-link { color: #0f8f7a; text-decoration: underline; text-underline-offset: .17em; }
 .cp-button:focus-visible, .cp-link:focus-visible { outline-offset: 4px; }
 .cp-grid { display: grid; gap: 1rem; }
 .cp-card {
