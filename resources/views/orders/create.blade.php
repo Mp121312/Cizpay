@@ -31,13 +31,14 @@
 
 @push('head')
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =========================================================
    GROW97 — PAYMENT LINK PAGE
 ========================================================= */
 
 .g97-page {
-    --purple: #5145dc;
-    --purple-dark: #4034bd;
+    --purple: #0f9f86;
+    --purple-dark: #087865;
     --purple-soft: #efedff;
     --ink: #1c2942;
     --muted: #77849a;
@@ -99,7 +100,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     border: 1px solid #4437c4;
     border-radius: 15px;
     color: #fff;
-    background: linear-gradient(112deg,#3023ae 0%,#5145dc 60%,#7258e7 100%);
+    background: linear-gradient(112deg,#3023ae 0%,#0f9f86 60%,#7258e7 100%);
     box-shadow: 0 7px 18px rgba(72,60,190,.14);
     animation: g97FadeIn .4s ease both;
 }
@@ -427,7 +428,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     height: 28px;
     flex-shrink: 0;
     border-radius: 8px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #efedff;
 }
 
@@ -477,7 +478,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
 }
 
 .g97-option-button[aria-expanded="true"] .g97-option-arrow {
-    color: #5145dc;
+    color: #0f9f86;
     transform: rotate(180deg);
 }
 
@@ -720,7 +721,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
 .g97-summary-heading .g97-ico {
     width: 16px;
     height: 16px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 .g97-summary-body {
@@ -768,7 +769,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     height: 28px;
     flex-shrink: 0;
     border-radius: 8px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #efedff;
 }
 
@@ -815,7 +816,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     flex-shrink: 0;
     border: 1px solid #ddd8ff;
     border-radius: 7px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #f1efff;
     font-size: 9px;
     font-weight: 900;
@@ -868,7 +869,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: #5145dc;
+    color: #0f9f86;
     font-size: 10px;
     font-weight: 850;
     text-decoration: none;
@@ -911,7 +912,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #efedff;
 }
 
@@ -966,7 +967,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
 .g97-status.pending {
     border-color: #d9d1ff;
     color: #5945c8;
-    background: #f0edff;
+    background: #eaf9f5;
 }
 
 .g97-status.review {
@@ -1010,7 +1011,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
 }
 
 .g97-recent-action:hover {
-    color: #5145dc;
+    color: #0f9f86;
     border-color: #c7c0f6;
     background: #f2f0ff;
 }
@@ -1033,7 +1034,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     width: 23px;
     height: 23px;
     margin: 0 auto 6px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 .g97-recent-empty strong {
@@ -1060,7 +1061,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     padding: 13px 15px;
     border: 1px solid #ded9ff;
     border-radius: 11px;
-    background: linear-gradient(100deg,#f0edff,#faf9ff);
+    background: linear-gradient(100deg,#eaf9f5,#faf9ff);
 }
 
 .g97-marketing-icon {
@@ -1070,7 +1071,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     height: 39px;
     flex-shrink: 0;
     border-radius: 10px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #e5e1ff;
 }
 
@@ -1135,7 +1136,7 @@ main:has(.g97-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     gap: 10px;
     padding: 13px;
     color: #fff;
-    background: #5145dc;
+    background: #0f9f86;
 }
 
 .g97-empty-icon {
