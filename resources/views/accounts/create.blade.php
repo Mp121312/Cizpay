@@ -7,13 +7,14 @@
 
 @push('head')
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =========================================================
    GROW97 — ADD PAYMENT ACCOUNT PAGE
 ========================================================= */
 
 .account-create-page {
-    --primary: #5145dc;
-    --primary-dark: #4034bd;
+    --primary: #0f9f86;
+    --primary-dark: #087865;
     --border: #d8e0ec;
     --text: #19233c;
     --muted: #64718a;
@@ -40,10 +41,10 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
     overflow: hidden;
     margin-bottom: 20px;
     padding: 22px;
-    border: 1px solid #4034bd;
+    border: 1px solid #087865;
     border-radius: 20px;
     color: #fff;
-    background: linear-gradient(115deg,#3023a9,#5145dc 58%,#745de9);
+    background: linear-gradient(115deg,#3023a9,#0f9f86 58%,#745de9);
     box-shadow: 0 10px 25px rgba(67,56,190,.18);
 }
 
@@ -166,7 +167,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 .create-side-title svg {
     width: 19px;
     height: 19px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 .create-side-text {
@@ -193,7 +194,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 .create-section-title svg {
     width: 19px;
     height: 19px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 .create-section-description {
@@ -237,7 +238,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 }
 
 .provider-option:has(input:checked) {
-    border: 2px solid #5145dc;
+    border: 2px solid #0f9f86;
     padding: 13px;
     background: #f4f2ff;
     box-shadow: 0 5px 14px rgba(81,69,220,.10);
@@ -257,7 +258,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
     flex-shrink: 0;
     border: 1px solid #e2e6f0;
     border-radius: 11px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #f0efff;
 }
 
@@ -268,8 +269,8 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 
 .provider-option:has(input:checked) .provider-option-icon {
     color: #fff;
-    border-color: #5145dc;
-    background: #5145dc;
+    border-color: #0f9f86;
+    background: #0f9f86;
 }
 
 .provider-option-body {
@@ -316,7 +317,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 }
 
 .provider-badge.manual {
-    color: #5145dc;
+    color: #0f9f86;
     background: #eeecff;
 }
 
@@ -325,7 +326,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
     top: 9px;
     right: 9px;
     display: none;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 .provider-selected-mark svg {
@@ -429,7 +430,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 .provider-fields-heading svg {
     width: 18px;
     height: 18px;
-    color: #5145dc;
+    color: #0f9f86;
 }
 
 /* =========================================================
@@ -452,7 +453,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
 }
 
 .environment-option:has(input:checked) {
-    border-color: #5145dc;
+    border-color: #0f9f86;
     background: #f2f0ff;
     box-shadow: 0 3px 9px rgba(81,69,220,.08);
 }
@@ -570,7 +571,7 @@ main:has(.account-create-page) > .flex.flex-wrap.items-end.justify-between.gap-4
     height: 23px;
     flex-shrink: 0;
     border-radius: 7px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #eeecff;
     font-size: 10px;
     font-weight: 850;
