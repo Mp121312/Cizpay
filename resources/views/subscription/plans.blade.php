@@ -45,6 +45,7 @@
 @endphp
 
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =====================================================
    GROW97 BILLING — FULL WIDTH REDESIGN
    Exact app layout spacing correction
@@ -76,7 +77,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
 ===================================================== */
 
 .gb-full-page {
-    --gb-purple: #6746d7;
+    --gb-purple: #0f9f86;
     --gb-dark: #202943;
     --gb-muted: #818da4;
     --gb-line: #e7e8f1;
@@ -90,7 +91,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     background:
         radial-gradient(ellipse at 0% 12%, rgba(146,119,255,.16), transparent 36%),
         radial-gradient(ellipse at 100% 48%, rgba(111,163,255,.14), transparent 36%),
-        linear-gradient(145deg, #f0edff 0%, #f8f6ff 48%, #edf3ff 100%);
+        linear-gradient(145deg, #eaf9f5 0%, #f3fbf8 48%, #edf3ff 100%);
 }
 
 .gb-full-page * {
@@ -109,7 +110,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
 
     background:
         radial-gradient(circle at 90% 0%, rgba(255,255,255,.20), transparent 36%),
-        linear-gradient(110deg, #5238b8, #714fe0 60%, #9875f0);
+        linear-gradient(110deg, #087865, #12a98e 60%, #65d8bd);
 }
 
 .gb-hero::before {
@@ -468,7 +469,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     margin-top: 10px;
     border-radius: 9px;
     background: #fff;
-    color: #47349f;
+    color: #0b6f60;
     font-size: 9px;
     font-weight: 900;
     text-decoration: none;
@@ -480,7 +481,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
 }
 
 .gb-active-button:hover {
-    color: #47349f;
+    color: #0b6f60;
     background: #f1edff;
 }
 
@@ -497,7 +498,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     margin-bottom: 27px;
     border: 1px solid #dcd7ff;
     border-radius: 15px;
-    background: linear-gradient(110deg, #eeeaff, #e7f0ff);
+    background: linear-gradient(110deg, #e7f8f3, #e7f0ff);
 }
 
 .gb-welcome-title {
@@ -564,7 +565,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     gap: 6px;
     flex-shrink: 0;
     padding: 8px 10px;
-    border: 1px solid #ded7ff;
+    border: 1px solid #ccefe6;
     border-radius: 30px;
     background: #f3efff;
     color: #5540bd;
@@ -632,7 +633,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     padding: 5px 8px;
     margin-bottom: 9px;
     border-radius: 6px;
-    background: #eeeaff;
+    background: #e7f8f3;
     color: #6148c4;
     font-size: 8px;
     font-weight: 950;
@@ -675,7 +676,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     padding: 5px 8px;
     margin-top: 7px;
     border-radius: 20px;
-    background: #eeeaff;
+    background: #e7f8f3;
     color: #5e4e9d;
     font-size: 9px;
     font-weight: 750;
@@ -720,9 +721,9 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
     min-height: 45px;
     padding: 11px;
     margin-top: 17px;
-    border: 1px solid #ded7ff;
+    border: 1px solid #ccefe6;
     border-radius: 10px;
-    background: linear-gradient(110deg, #eeeaff, #e6e0ff);
+    background: linear-gradient(110deg, #e7f8f3, #e6e0ff);
     color: #543bc0;
     font-size: 11px;
     font-weight: 950;
@@ -776,7 +777,7 @@ body:has(.gb-full-page) main:has(.gb-full-page) > div.mb-6 {
 .gb-history-count {
     padding: 5px 9px;
     border-radius: 20px;
-    background: #eeeaff;
+    background: #e7f8f3;
     color: #5b46bd;
     font-size: 8px;
     font-weight: 900;
