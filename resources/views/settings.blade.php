@@ -32,6 +32,7 @@
 @endphp
 
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* ==================================================
    GROW97 SETTINGS - PREMIUM RESPONSIVE UI
 ================================================== */
@@ -69,7 +70,7 @@
     border-radius: 16px;
     background:
         radial-gradient(circle at 90% 10%, rgba(255,255,255,.19), transparent 27%),
-        linear-gradient(115deg, #41309d, #6651d4 55%, #347bd5);
+        linear-gradient(115deg, #087865, #0f9f86 55%, #347bd5);
     box-shadow: 0 8px 22px rgba(75,60,170,.13);
 }
 
@@ -135,7 +136,7 @@
     padding: 0 14px;
     border-radius: 9px;
     background: #fff;
-    color: #5140b2;
+    color: #0f8f7a;
     font-size: 10px;
     font-weight: 800;
     transition: .2s ease;
@@ -143,8 +144,8 @@
 
 .gs-hero-link:hover {
     transform: translateY(-1px);
-    background: #f2efff;
-    color: #5140b2;
+    background: #eaf9f5;
+    color: #0f8f7a;
 }
 
 /* Quick navigation */
@@ -181,17 +182,17 @@
 }
 
 .gs-nav a:hover {
-    border-color: #cfc5ff;
-    background: #f6f3ff;
-    color: #624bd0;
+    border-color: #bcecdf;
+    background: #f0faf7;
+    color: #0f8f7a;
 }
 
 /* Sections - separate visual identity */
 
 .gs-section {
-    --accent: #6851cf;
-    --soft: #f4f1ff;
-    --line: #ded7ff;
+    --accent: #0f8f7a;
+    --soft: #e7f8f3;
+    --line: #ccefe6;
 
     overflow: hidden;
     min-width: 0;
@@ -205,9 +206,9 @@
 }
 
 .gs-section-live {
-    --accent: #7053d1;
-    --soft: #f4f1ff;
-    --line: #e0d9ff;
+    --accent: #0f9f86;
+    --soft: #e7f8f3;
+    --line: #d7f3eb;
 }
 
 .gs-section-sandbox {
