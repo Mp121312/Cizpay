@@ -194,14 +194,15 @@
 
 @push('head')
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =========================================================
    GROW97 — ORDER DETAILS DESIGN
    Desktop + Mobile responsive
 ========================================================= */
 
 .od-page {
-    --od-purple: #5145dc;
-    --od-purple-dark: #4034bd;
+    --od-purple: #0f9f86;
+    --od-purple-dark: #087865;
     --od-ink: #1b2740;
     --od-muted: #7b879b;
     --od-border: #dce3ed;
@@ -269,7 +270,7 @@ main:has(.od-page) {
 }
 
 .od-back-link:hover {
-    color: #4034bd;
+    color: #087865;
     border-color: #a9a0ee;
     background: #efedff;
     box-shadow: 0 4px 12px rgba(65,55,165,.12);
@@ -284,7 +285,7 @@ main:has(.od-page) {
     padding: 6px;
     border-radius: 8px;
     color: #fff;
-    background: #5145dc;
+    background: #0f9f86;
 }
 
 .od-top-actions {
@@ -472,7 +473,7 @@ main:has(.od-page) {
 .od-status-pill.pending {
     border-color: #dbd4ff;
     color: #5b49cc;
-    background: #f0edff;
+    background: #eaf9f5;
 }
 
 .od-status-pill.review {
@@ -607,7 +608,7 @@ main:has(.od-page) {
     height: 33px;
     flex-shrink: 0;
     border-radius: 8px;
-    color: #5145dc;
+    color: #0f9f86;
     background: #efedff;
 }
 
@@ -907,7 +908,7 @@ main:has(.od-page) {
 
 .od-action-button:hover {
     border-color: #bcb4f4;
-    color: #5145dc;
+    color: #0f9f86;
     background: #f8f7ff;
 }
 
@@ -1204,7 +1205,7 @@ main:has(.od-page) {
 }
 
 .od-collision-order {
-    color: #5145dc;
+    color: #0f9f86;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-weight: 850;
     text-decoration: none;
