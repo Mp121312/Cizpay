@@ -9,14 +9,15 @@
 
 @push('head')
 <style>
+/* CIZPAY_UNIFIED_MOBILE_PALETTE_V2 */
 /* =========================================================
    GROW97 — PREMIUM COMPACT ORDERS PAGE
    Dashboard theme | Mobile-first | Spacious layout
 ========================================================= */
 
 .orders-page {
-    --purple: #6248c5;
-    --purple-dark: #5039ae;
+    --purple: #0f8f7a;
+    --purple-dark: #087865;
     --text: #273249;
     --muted: #828b9b;
     --border: #e9e8ef;
@@ -451,7 +452,7 @@ main:has(.orders-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     padding: 0 5px;
     border-radius: 5px;
     color: #6752bd;
-    background: #eeeaff;
+    background: #e7f8f3;
     font-size: 10px;
     font-weight: 850;
 }
@@ -493,7 +494,7 @@ main:has(.orders-page) > .flex.flex-wrap.items-end.justify-between.gap-4.mb-8 {
     flex-shrink: 0;
     border-radius: 9px;
     color: #6049c8;
-    background: #eeeaff;
+    background: #e7f8f3;
 }
 
 .orders-stat:nth-child(2) .orders-stat-icon {
