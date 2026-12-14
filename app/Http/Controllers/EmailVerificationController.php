@@ -223,12 +223,12 @@ class EmailVerificationController extends Controller
             $expiresAt
         );
 
-        $appName = (string) config('app.name', 'Grow97 UPI Gateway');
+        $appName = (string) config('app.name', 'CizPay');
 
         $message = "Hello {$pending['name']},\n\n"
             . "Your {$appName} email verification code is: {$otp}\n\n"
             . "This code expires in " . self::OTP_TTL_MINUTES . " minutes.\n"
-            . "Do not share this code with anyone. Grow97 support will never ask you for it.\n\n"
+            . "Do not share this code with anyone. CizPay support will never ask you for it.\n\n"
             . "If you did not start this registration, you can ignore this email.\n\n"
             . "Regards,\n{$appName}";
 
