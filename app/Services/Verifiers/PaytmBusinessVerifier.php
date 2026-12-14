@@ -18,6 +18,7 @@ class PaytmBusinessVerifier implements Verifier
 {
     public function check(Order $order): VerificationResult
     {
+        $startedAt = microtime(true);
         $order->load('paymentAccount');
         $order->paymentAccount?->assertLiveProviderOrder($order, 'paytm_business');
         abort_unless($order->paymentAccount, 422, 'A matching payment account is required.');
@@ -27,6 +28,8 @@ class PaytmBusinessVerifier implements Verifier
                 'order_id' => $order->order_no,
             ]);
 
+            $this->recordDiagnostic($order, 'disabled', $startedAt);
+
             return VerificationResult::pending([
                 'error' => 'Paytm Business verification is disabled by platform policy',
                 'code' => 'disabled',
@@ -35,6 +38,8 @@ class PaytmBusinessVerifier implements Verifier
 
         $mid = $order->paymentAccount->credential('mid');
         if (! $mid) {
+            $this->recordDiagnostic($order, 'missing_mid', $startedAt);
+
             return VerificationResult::pending(['error' => 'Paytm MID not configured', 'code' => 'missing_mid']);
         }
 
@@ -43,6 +48,7 @@ class PaytmBusinessVerifier implements Verifier
                 'JsonData' => json_encode(['MID' => $mid, 'ORDERID' => $order->order_no]),
             ]);
             $data = is_array($response->json()) ? $response->json() : [];
+            $httpStatus = $response->status();
         } catch (Throwable $e) {
             $errorInfo = $this->categorizeException($e);
 
@@ -52,6 +58,9 @@ class PaytmBusinessVerifier implements Verifier
                 'message' => $errorInfo['message'],
                 // Never log $mid, credentials, raw exception message, or full URL here.
             ]);
+            $this->recordDiagnostic($order, $errorInfo['code'], $startedAt, [
+                'provider_message' => $errorInfo['message'],
+            ]);
 
             return VerificationResult::pending([
                 'error' => $errorInfo['message'],
@@ -60,6 +69,14 @@ class PaytmBusinessVerifier implements Verifier
         }
 
         if (($data['STATUS'] ?? null) !== 'TXN_SUCCESS') {
+            $this->recordDiagnostic($order, 'provider_not_successful', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
+                'provider_code' => $data['RESPCODE'] ?? data_get($data, 'body.resultInfo.resultCode'),
+                'provider_message' => $data['RESPMSG'] ?? data_get($data, 'body.resultInfo.resultMsg'),
+                'response_is_json' => $data !== [],
+            ]);
+
             return VerificationResult::pending($this->sanitizeProviderData($data));
         }
 
@@ -68,6 +85,11 @@ class PaytmBusinessVerifier implements Verifier
         if (($data['ORDERID'] ?? null) !== $order->order_no) {
             Log::warning('Paytm Business order ID mismatch', [
                 'order_id' => $order->order_no,
+            ]);
+
+            $this->recordDiagnostic($order, 'order_id_mismatch', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
             ]);
 
             return VerificationResult::pending([
@@ -88,6 +110,13 @@ class PaytmBusinessVerifier implements Verifier
                 // Omit full provider response — may contain PII or credentials.
             ]);
 
+            $this->recordDiagnostic($order, 'amount_mismatch', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
+                'expected_paise' => $this->toPaise($order->amount),
+                'received_paise' => is_numeric($data['TXNAMOUNT'] ?? null) ? $this->toPaise($data['TXNAMOUNT']) : null,
+            ]);
+
             return VerificationResult::pending([
                 'error' => 'Amount mismatch',
                 'code' => 'amount_mismatch',
@@ -95,12 +124,22 @@ class PaytmBusinessVerifier implements Verifier
         }
 
         if (($data['CURRENCY'] ?? 'INR') !== 'INR') {
+            $this->recordDiagnostic($order, 'currency_mismatch', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
+            ]);
+
             return VerificationResult::pending([
                 'error' => 'Currency mismatch',
                 'code' => 'currency_mismatch',
             ]);
         }
         if (trim((string) ($data['BANKTXNID'] ?? '')) === '' && trim((string) ($data['TXNID'] ?? '')) === '') {
+            $this->recordDiagnostic($order, 'missing_reference', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
+            ]);
+
             return VerificationResult::pending([
                 'error' => 'Missing transaction reference',
                 'code' => 'missing_reference',
@@ -113,11 +152,21 @@ class PaytmBusinessVerifier implements Verifier
                 'order_id' => $order->order_no,
             ]);
 
+            $this->recordDiagnostic($order, 'invalid_timestamp', $startedAt, [
+                'http_status' => $httpStatus,
+                'provider_status' => $data['STATUS'] ?? null,
+            ]);
+
             return VerificationResult::pending([
                 'error' => 'Missing or invalid provider transaction timestamp',
                 'code' => 'invalid_timestamp',
             ]);
         }
+
+        $this->recordDiagnostic($order, 'verified', $startedAt, [
+            'http_status' => $httpStatus,
+            'provider_status' => $data['STATUS'] ?? null,
+        ]);
 
         return VerificationResult::fromPaytmBusiness(
             order: $order,
@@ -178,6 +227,58 @@ class PaytmBusinessVerifier implements Verifier
             'code' => 'verification_error',
             'message' => 'Paytm status check failed.',
         ];
+    }
+
+    private function recordDiagnostic(Order $order, string $outcome, float $startedAt, array $context = []): void
+    {
+        try {
+            $entry = [
+                'checked_at' => now()->toIso8601String(),
+                'order_id' => (string) $order->order_no,
+                'merchant_id' => (int) $order->user_id,
+                'payment_account_id' => (int) $order->payment_account_id,
+                'outcome' => mb_substr($outcome, 0, 80),
+                'duration_ms' => max(0, (int) round((microtime(true) - $startedAt) * 1000)),
+                'http_status' => isset($context['http_status']) ? (int) $context['http_status'] : null,
+                'provider_status' => $this->sanitizeDiagnosticText($context['provider_status'] ?? null),
+                'provider_code' => $this->sanitizeDiagnosticText($context['provider_code'] ?? null),
+                'provider_message' => $this->sanitizeDiagnosticText($context['provider_message'] ?? null),
+                'response_is_json' => isset($context['response_is_json']) ? (bool) $context['response_is_json'] : null,
+                'expected_paise' => isset($context['expected_paise']) ? (int) $context['expected_paise'] : null,
+                'received_paise' => isset($context['received_paise']) ? (int) $context['received_paise'] : null,
+            ];
+
+            $line = json_encode($entry, JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+            if (is_string($line)) {
+                @file_put_contents(
+                    storage_path('logs/paytm-verification.log'),
+                    $line.PHP_EOL,
+                    FILE_APPEND | LOCK_EX
+                );
+            }
+        } catch (Throwable $e) {
+            // Diagnostics must never interrupt or change a payment decision.
+            Log::debug('Paytm diagnostic write skipped', [
+                'order_id' => $order->order_no,
+            ]);
+        }
+    }
+
+    private function sanitizeDiagnosticText(mixed $value): ?string
+    {
+        if (! is_scalar($value) || trim((string) $value) === '') {
+            return null;
+        }
+
+        return mb_substr(
+            preg_replace(
+                '/(?:https?:\/\/\S+|\b(?:token|secret|password|api[_ -]?key|mid)\s*[:=]\s*\S+)/i',
+                '[redacted]',
+                strip_tags((string) $value)
+            ) ?? '',
+            0,
+            240
+        );
     }
 
     private function toPaise(string|float|int $amount): int
