@@ -55,20 +55,34 @@
 <div class="card overflow-hidden">
     <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-100">
-            <thead class="bg-slate-50/70"><tr><th class="th">Transaction</th><th class="th">Merchant</th><th class="th">Provider</th><th class="th">Amount</th><th class="th">Status</th><th class="th">Updated</th><th class="th"><span class="sr-only">View</span></th></tr></thead>
+            <thead class="bg-slate-50/70"><tr><th class="th">Transaction</th><th class="th">Merchant</th><th class="th">Provider</th><th class="th">Latest Paytm fetch</th><th class="th">Amount</th><th class="th">Status</th><th class="th">Updated</th><th class="th"><span class="sr-only">View</span></th></tr></thead>
             <tbody class="divide-y divide-slate-100">
                 @forelse ($orders as $order)
                     <tr class="hover:bg-slate-50/60">
                         <td class="td"><div class="font-mono text-xs font-semibold text-slate-900">{{ $order->order_no }}</div><div class="mt-1 text-xs text-slate-500">#{{ $order->id }} · {{ $order->client_order_id }}</div></td>
                         <td class="td"><div class="text-sm text-slate-900">{{ $order->user->displayName() }}</div><div class="text-xs text-slate-500">Merchant #{{ $order->user_id }}</div></td>
                         <td class="td text-xs text-slate-600">{{ $order->environment === 'sandbox' ? 'Internal TEST simulator' : ($order->paymentAccount?->providerLabel() ?? 'Unavailable') }}<div class="mt-1 font-semibold {{ $order->environment === 'sandbox' ? 'text-amber-700' : 'text-emerald-700' }}">{{ strtoupper($order->environment) }}</div></td>
+                        @php($diag = $paytmDiagnostics[$order->order_no] ?? null)
+                        <td class="td text-xs">
+                            @if($order->paymentAccount?->provider === 'paytm_business')
+                                @if($diag)
+                                    <div class="font-semibold {{ ($diag['outcome'] ?? '') === 'verified' ? 'text-emerald-700' : 'text-amber-700' }}">{{ str($diag['outcome'] ?? 'unknown')->replace('_', ' ')->title() }}</div>
+                                    <div class="mt-1 text-slate-500">{{ $diag['http_status'] ? 'HTTP '.$diag['http_status'].' · ' : '' }}{{ $diag['duration_ms'] !== null ? $diag['duration_ms'].' ms' : 'duration unavailable' }}</div>
+                                    @if($diag['provider_status'] || $diag['provider_code'])<div class="mt-1 text-slate-400">{{ $diag['provider_status'] }}{{ $diag['provider_status'] && $diag['provider_code'] ? ' · ' : '' }}{{ $diag['provider_code'] }}</div>@endif
+                                @else
+                                    <span class="text-slate-400">No fetch recorded yet</span>
+                                @endif
+                            @else
+                                <span class="text-slate-300">Not Paytm Business</span>
+                            @endif
+                        </td>
                         <td class="td font-semibold tabular-nums">₹{{ number_format($order->amount, 2) }}</td>
                         <td class="td"><x-status :status="$order->status" /><div class="mt-1 text-xs text-slate-400">{{ $order->webhook_logs_count }} webhook {{ Str::plural('attempt', $order->webhook_logs_count) }}</div></td>
                         <td class="td text-xs text-slate-500 whitespace-nowrap">{{ $order->updated_at->format('d M Y, h:i A') }}</td>
                         <td class="td text-right"><a href="{{ route('admin.transactions.show', $order) }}" class="btn btn-secondary btn-sm"><x-icon name="eye" class="w-4 h-4" /> Inspect</a></td>
                     </tr>
                 @empty
-                    <tr><td colspan="7"><x-empty icon="search" title="No transactions found" text="Adjust the filters and try again." /></td></tr>
+                    <tr><td colspan="8"><x-empty icon="search" title="No transactions found" text="Adjust the filters and try again." /></td></tr>
                 @endforelse
             </tbody>
         </table>
