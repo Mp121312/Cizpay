@@ -30,10 +30,15 @@ class TransactionDebuggerController extends Controller
 
         $this->applyFilters($query, $filters);
 
+        $orders = $query->paginate(25)->withQueryString();
+
         return view('admin.transactions.index', [
-            'orders' => $query->paginate(25)->withQueryString(),
+            'orders' => $orders,
             'filters' => $filters,
             'providers' => PaymentAccount::PROVIDERS,
+            'paytmDiagnostics' => $this->latestPaytmDiagnostics(
+                $orders->getCollection()->pluck('order_no')->all()
+            ),
         ]);
     }
 
@@ -58,6 +63,7 @@ class TransactionDebuggerController extends Controller
             'order' => $order,
             'timeline' => $this->timeline($order),
             'providerError' => $this->providerError($order),
+            'paytmDiagnostic' => $this->latestPaytmDiagnostics([$order->order_no])[$order->order_no] ?? null,
             'maskedEmail' => $this->maskEmail($order->customer_email),
             'maskedMobile' => $this->maskMobile($order->customer_mobile),
             'maskedName' => $this->maskName($order->customer_name),
@@ -142,6 +148,93 @@ class TransactionDebuggerController extends Controller
         }
 
         return $order->review_note ? $this->sanitizeError($order->review_note) : null;
+    }
+
+    /**
+     * Read only the tail of the dedicated JSON-lines diagnostic file and
+     * return the newest safe entry for each requested order.
+     */
+    private function latestPaytmDiagnostics(array $orderNumbers): array
+    {
+        $wanted = array_fill_keys(array_values(array_filter(
+            $orderNumbers,
+            fn ($value) => is_string($value) && $value !== ''
+        )), true);
+
+        if ($wanted === []) {
+            return [];
+        }
+
+        $path = storage_path('logs/paytm-verification.log');
+        if (! is_file($path) || ! is_readable($path)) {
+            return [];
+        }
+
+        try {
+            $handle = fopen($path, 'rb');
+            if ($handle === false) {
+                return [];
+            }
+
+            $size = max(0, (int) filesize($path));
+            $offset = max(0, $size - (2 * 1024 * 1024));
+            if ($offset > 0) {
+                fseek($handle, $offset);
+                fgets($handle);
+            }
+            $contents = stream_get_contents($handle);
+            fclose($handle);
+
+            if (! is_string($contents) || $contents === '') {
+                return [];
+            }
+
+            $found = [];
+            foreach (array_reverse(preg_split('/\R/', trim($contents)) ?: []) as $line) {
+                $entry = json_decode($line, true);
+                $orderNo = is_array($entry) ? ($entry['order_id'] ?? null) : null;
+                if (! is_string($orderNo) || ! isset($wanted[$orderNo]) || isset($found[$orderNo])) {
+                    continue;
+                }
+
+                $found[$orderNo] = [
+                    'checked_at' => $this->safeDiagnosticText($entry['checked_at'] ?? null, 40),
+                    'outcome' => $this->safeDiagnosticText($entry['outcome'] ?? null, 80),
+                    'duration_ms' => isset($entry['duration_ms']) ? max(0, (int) $entry['duration_ms']) : null,
+                    'http_status' => isset($entry['http_status']) ? (int) $entry['http_status'] : null,
+                    'provider_status' => $this->safeDiagnosticText($entry['provider_status'] ?? null, 80),
+                    'provider_code' => $this->safeDiagnosticText($entry['provider_code'] ?? null, 80),
+                    'provider_message' => $this->safeDiagnosticText($entry['provider_message'] ?? null, 240),
+                    'response_is_json' => isset($entry['response_is_json']) ? (bool) $entry['response_is_json'] : null,
+                    'expected_paise' => isset($entry['expected_paise']) ? (int) $entry['expected_paise'] : null,
+                    'received_paise' => isset($entry['received_paise']) ? (int) $entry['received_paise'] : null,
+                ];
+
+                if (count($found) === count($wanted)) {
+                    break;
+                }
+            }
+
+            return $found;
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return [];
+        }
+    }
+
+    private function safeDiagnosticText(mixed $value, int $limit): ?string
+    {
+        if (! is_scalar($value) || trim((string) $value) === '') {
+            return null;
+        }
+
+        return str((string) $value)
+            ->stripTags()
+            ->replaceMatches('/https?:\/\/\S+/i', '[redacted URL]')
+            ->replaceMatches('/\b(?:token|secret|password|api[_ -]?key|mid)\s*[:=]\s*\S+/i', '[redacted credential]')
+            ->limit($limit)
+            ->toString();
     }
 
     private function sanitizeError(string $value): string
