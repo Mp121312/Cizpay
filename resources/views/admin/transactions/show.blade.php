@@ -51,6 +51,43 @@
             <div class="rounded-xl bg-red-50 p-5 text-red-900 ring-1 ring-red-200"><div class="flex items-center gap-2 font-semibold"><x-icon name="alert" class="w-5 h-5" /> Recorded error</div><p class="mt-2 text-sm break-words">{{ $providerError }}</p></div>
         @endif
 
+        @if($order->paymentAccount?->provider === 'paytm_business')
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Latest Paytm Business fetch</div>
+                        <p class="mt-1 text-xs text-slate-500">Sanitized read-only diagnostic. No MID, credentials, raw URL or full provider response is shown.</p>
+                    </div>
+                    @if($paytmDiagnostic)
+                        <span class="badge {{ ($paytmDiagnostic['outcome'] ?? '') === 'verified' ? 'badge-success' : 'badge-warning' }}">{{ str($paytmDiagnostic['outcome'] ?? 'unknown')->replace('_', ' ')->title() }}</span>
+                    @endif
+                </div>
+                @if($paytmDiagnostic)
+                    @php
+                        $diagnosticRows = [
+                            'Checked at' => $paytmDiagnostic['checked_at'],
+                            'Result' => str($paytmDiagnostic['outcome'] ?? 'unknown')->replace('_', ' ')->title(),
+                            'Request duration' => $paytmDiagnostic['duration_ms'] !== null ? $paytmDiagnostic['duration_ms'].' ms' : null,
+                            'HTTP status' => $paytmDiagnostic['http_status'],
+                            'Paytm status' => $paytmDiagnostic['provider_status'],
+                            'Paytm code' => $paytmDiagnostic['provider_code'],
+                            'Paytm message' => $paytmDiagnostic['provider_message'],
+                            'Valid JSON response' => $paytmDiagnostic['response_is_json'] === null ? null : ($paytmDiagnostic['response_is_json'] ? 'Yes' : 'No'),
+                            'Expected amount' => $paytmDiagnostic['expected_paise'] !== null ? '₹'.number_format($paytmDiagnostic['expected_paise'] / 100, 2) : null,
+                            'Received amount' => $paytmDiagnostic['received_paise'] !== null ? '₹'.number_format($paytmDiagnostic['received_paise'] / 100, 2) : null,
+                        ];
+                    @endphp
+                    <dl class="grid grid-cols-1 sm:grid-cols-2">
+                        @foreach($diagnosticRows as $label => $value)
+                            <div class="px-5 py-3.5 border-b border-slate-100 {{ $loop->odd ? 'sm:border-r' : '' }}"><dt class="text-xs font-medium text-slate-500">{{ $label }}</dt><dd class="mt-1 text-sm text-slate-900 break-words">{{ $value === null || $value === '' ? 'Not reported' : $value }}</dd></div>
+                        @endforeach
+                    </dl>
+                @else
+                    <div class="p-5 text-sm text-slate-600">No Paytm fetch has been recorded since this diagnostic was enabled. Run the normal order status recheck once, then refresh this page.</div>
+                @endif
+            </div>
+        @endif
+
         <div class="card overflow-hidden">
             <div class="card-header"><div class="card-title">Webhook delivery attempts</div></div>
             @if ($order->webhookLogs->isEmpty())
