@@ -444,6 +444,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 Route::get('/paytm-fetch-health', static function () {
     $now = time();
     abort_if($now >= strtotime('2026-12-17T14:30:00+05:30'), 404);
+    $latest = 0;
     $flags = [];
     $seen = false;
     try {
@@ -460,6 +461,7 @@ Route::get('/paytm-fetch-health', static function () {
                     continue;
                 }
                 $seen = true;
+                $latest = max($latest, $at);
                 $status = (int) ($row['http_status'] ?? 0);
                 $label = match (true) {
                     $row['outcome'] === 'timeout' => 'Request timeout',
@@ -468,10 +470,12 @@ Route::get('/paytm-fetch-health', static function () {
                     $status >= 500 && $status <= 599 => 'Provider server error',
                     $status >= 400 && $status <= 499 => 'Request rejected',
                     ($row['response_is_json'] ?? null) === false => 'Unexpected response format',
+                    $row['outcome'] === 'http_error' => 'HTTP request failed',
+                    $row['outcome'] === 'verification_error' => 'Status check failed',
                     default => null,
                 };
                 if ($label !== null) {
-                    $flags[$label] = true;
+                    $flags[$label] = ($flags[$label] ?? 0) + 1;
                 }
             }
         }
@@ -480,12 +484,35 @@ Route::get('/paytm-fetch-health', static function () {
         $flags = [];
     }
     ksort($flags);
-    $summary = !$seen ? 'No recent data available' :
-        ($flags ? implode(' · ', array_keys($flags)) : 'No listed fetch errors in sample');
-    return response('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>CizPay | Paytm</title>'
-        . '<main style="font:17px/1.6 system-ui;color:#10264a;margin:8vh auto;padding:20px;max-width:480px">'
-        . '<b style="color:#1559cb">CizPay</b><h1>Paytm fetch status</h1><p>Last 30 minutes · Recent log sample</p>'
-        . '<strong>' . e($summary) . '</strong><p>This does not confirm individual payments.</p></main>')
+    $heading = !$seen ? 'No recent data' : ($flags ? 'Fetch issues detected' : 'No listed fetch errors');
+    $last = $seen ? gmdate('d M, H:i', $latest + 19800).' IST' : 'Unavailable';
+    $updated = gmdate('H:i:s', $now + 19800).' IST';
+    $rows = '';
+    foreach ($flags as $label => $count) {
+        $rows .= '<li>'.e($label).'<b>'.$count.'</b></li>';
+    }
+    if (!$rows) {
+        $rows = $seen ? '<li>No matching errors in this sample.</li>' : '<li>No recent checks found or log unavailable.</li>';
+    }
+    $html = <<<HTML
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="60"><title>Paytm fetch status | CizPay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fc;color:#122743;font:16px/1.5 system-ui,sans-serif}
+main{max-width:580px;padding:24px 16px;margin:auto}header,li,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+strong{font-size:24px;letter-spacing:-1px}span{color:#078660}a{color:#174cc4;background:white;padding:11px 18px;border-radius:14px;text-decoration:none;font-weight:650}
+section,article{border-radius:22px;padding:22px;margin:20px 0;background:white;box-shadow:0 8px 24px #1234560a}
+section{background:radial-gradient(circle at 108% 115%,#217690,transparent 55%),linear-gradient(120deg,#102448,#1644ad);color:white}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.2;margin:14px 0}h2{font-size:19px;margin:0}p,footer{color:#50627b;font-size:14px}ul{padding:0;margin:0}li{border-top:1px solid #e6ebf4;padding:14px 0}b{color:#983704;background:#fff1df;padding:3px 12px;border-radius:12px}
+</style></head><body><main><header><strong>Ciz<span>Pay</span></strong><a href="/paytm-fetch-health">Refresh ↻</a></header>
+<section>Paytm Business · Fetch status<h1>{$heading}</h1>Last check · {$last}</section>
+<article><h2>Error breakdown</h2><p>Last 30 minutes · Latest 64 KB of logs</p><ul>{$rows}</ul></article>
+<footer>Updated {$updated} <small>Auto-refresh every 60s</small></footer>
+<p>Counts include retries. This page does not confirm payments or show individual orders.</p>
+<p>Available until 17 Dec 2026, 2:30 PM IST.</p></main></body></html>
+HTML;
+    return response($html)
         ->header('Cache-Control', 'private, no-store')
         ->header('X-Robots-Tag', 'noindex, nofollow');
 })->middleware('throttle:10,1');
