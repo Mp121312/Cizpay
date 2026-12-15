@@ -439,3 +439,53 @@ Route::middleware(['auth', 'active'])->group(function () {
                 ->name('transactions.show');
         });
 });
+
+// Temporary, read-only public summary. Remove this route after diagnosis.
+Route::get('/paytm-fetch-health', static function () {
+    $now = time();
+    abort_if($now >= strtotime('2026-12-17T14:30:00+05:30'), 404);
+    $flags = [];
+    $seen = false;
+    try {
+        $path = storage_path('logs/paytm-verification.log');
+        if (is_readable($path)) {
+            $tail = file_get_contents($path, false, null, max(0, filesize($path) - 65536), 65536);
+            foreach (explode("\n", (string) $tail) as $line) {
+                $row = json_decode($line, true, 8);
+                if (!is_string($row['checked_at'] ?? null) || !is_string($row['outcome'] ?? null)) {
+                    continue;
+                }
+                $at = strtotime($row['checked_at']);
+                if (!$at || $at < $now - 1800 || $at > $now) {
+                    continue;
+                }
+                $seen = true;
+                $status = (int) ($row['http_status'] ?? 0);
+                $label = match (true) {
+                    $row['outcome'] === 'timeout' => 'Request timeout',
+                    $row['outcome'] === 'connection_failed' => 'Connection failed',
+                    $status === 429 => 'Rate limited',
+                    $status >= 500 && $status <= 599 => 'Provider server error',
+                    $status >= 400 && $status <= 499 => 'Request rejected',
+                    ($row['response_is_json'] ?? null) === false => 'Unexpected response format',
+                    default => null,
+                };
+                if ($label !== null) {
+                    $flags[$label] = true;
+                }
+            }
+        }
+    } catch (\Throwable) {
+        $seen = false;
+        $flags = [];
+    }
+    ksort($flags);
+    $summary = !$seen ? 'No recent data available' :
+        ($flags ? implode(' · ', array_keys($flags)) : 'No listed fetch errors in sample');
+    return response('<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>CizPay | Paytm</title>'
+        . '<main style="font:17px/1.6 system-ui;color:#10264a;margin:8vh auto;padding:20px;max-width:480px">'
+        . '<b style="color:#1559cb">CizPay</b><h1>Paytm fetch status</h1><p>Last 30 minutes · Recent log sample</p>'
+        . '<strong>' . e($summary) . '</strong><p>This does not confirm individual payments.</p></main>')
+        ->header('Cache-Control', 'private, no-store')
+        ->header('X-Robots-Tag', 'noindex, nofollow');
+})->middleware('throttle:10,1');
