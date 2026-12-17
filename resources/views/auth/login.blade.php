@@ -1085,7 +1085,19 @@
         }
 
     </style>
-<style>@media(max-width:767px){.heading{font-size:clamp(27px,7vw,34px)!important}.subheading{font-size:14px!important;line-height:1.5!important}.field-label,.forgot-link,.remember,.register-line{font-size:13px!important}.input{font-size:16px!important;min-height:49px!important}.login-button{font-size:15px!important;min-height:50px!important}.login-form{gap:13px!important}.card-footer,.secure-label,.field-error,.alert{font-size:12px!important}.login-card{height:auto!important;min-height:0!important}.card-content{gap:12px!important;}.mobile-brand{margin-bottom:18px!important;}} </style><style>@media(max-width:767px){.screen,.layout{background:linear-gradient(150deg,#ecf7f5,#edf3f8)!important}.login-card{border-radius:24px!important;border:1px solid #dce8ef!important;box-shadow:0 10px 28px #17395714!important}.heading{color:#103650!important}.login-button{background:linear-gradient(135deg,#103650,#087e72)!important;box-shadow:0 7px 16px #10365025!important;border-radius:14px!important}.input{border-radius:13px!important;background:#f7fbfc!important}.welcome-tag{background:#e6f5ef!important;color:#08715e!important}.forgot-link{color:#08715e!important}.mobile-brand{padding-bottom:10px}}</style></head>
+<style>@media(max-width:767px){.heading{font-size:clamp(27px,7vw,34px)!important}.subheading{font-size:14px!important;line-height:1.5!important}.field-label,.forgot-link,.remember,.register-line{font-size:13px!important}.input{font-size:16px!important;min-height:49px!important}.login-button{font-size:15px!important;min-height:50px!important}.login-form{gap:13px!important}.card-footer,.secure-label,.field-error,.alert{font-size:12px!important}.login-card{height:auto!important;min-height:0!important}.card-content{gap:12px!important;}.mobile-brand{margin-bottom:18px!important;}} </style><style>@media(max-width:767px){.screen,.layout{background:linear-gradient(150deg,#ecf7f5,#edf3f8)!important}.login-card{border-radius:24px!important;border:1px solid #dce8ef!important;box-shadow:0 10px 28px #17395714!important}.heading{color:#103650!important}.login-button{background:linear-gradient(135deg,#103650,#087e72)!important;box-shadow:0 7px 16px #10365025!important;border-radius:14px!important}.input{border-radius:13px!important;background:#f7fbfc!important}.welcome-tag{background:#e6f5ef!important;color:#08715e!important}.forgot-link{color:#08715e!important}.mobile-brand{padding-bottom:10px}}</style><style nonce="{{ $csp_nonce ?? '' }}">
+
+/* CIZPAY_BANNER_REFRESH_20261217 */
+html body .hero {
+  background:radial-gradient(ellipse at 93% 23%,#9eead4a0,transparent 39%),repeating-linear-gradient(132deg,transparent 0 31px,#08776b0b 32px,transparent 33px 64px),linear-gradient(125deg,#f5fbff,#e6f6f4 70%,#d7f2eb)!important;
+}
+html body .hero-title .blue{color:#164d79!important}
+html body .hero-title .green{color:#078369!important}
+html body .hero-underline{background:linear-gradient(90deg,#078369,#72d4c1,transparent)!important}
+html body .art-glow{background:linear-gradient(130deg,#65dfb366,#185d8b33)!important}
+html body .login-button{background:linear-gradient(120deg,#103b58,#087b69)!important}
+</style>
+</head>
 <body>
 <div class="screen">
     <main class="layout">

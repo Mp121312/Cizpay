@@ -398,6 +398,66 @@
 }
 </style>
 
+<style nonce="{{ $csp_nonce ?? '' }}">
+
+/* CIZPAY_BANNER_REFRESH_20261217 — visuals only; existing responsive dimensions remain intact. */
+html body :is(.g97-new-banner,.cp-meridian-hero,.accounts-hero,.g97-banner,.gs-hero,.gb-hero,.cp-hero,.create-hero,.cp-password-hero,.gb-active-card,.od-hero,.orders-overview) {
+  --cp-ink: #0b2340; --cp-mid: #12566b; --cp-end: #087b6d;
+  --cp-line: rgba(170,238,226,.14);
+  background:
+    radial-gradient(ellipse at 100% -25%,rgba(80,235,200,.29),transparent 52%),
+    repeating-linear-gradient(132deg,transparent 0 22px,var(--cp-line) 23px,transparent 24px 46px),
+    linear-gradient(113deg,var(--cp-ink) 0%,var(--cp-mid) 66%,var(--cp-end) 100%) !important;
+  border-color: rgba(93,196,183,.24) !important;
+  box-shadow: 0 9px 24px rgba(10,48,67,.16) !important;
+}
+html body :is(.g97-new-banner,.cp-meridian-hero) { --cp-ink:#092645; --cp-mid:#104d66; --cp-end:#087467; }
+html body .accounts-hero { --cp-ink:#102e45; --cp-mid:#096457; --cp-end:#087c6c; }
+html body .g97-banner { --cp-ink:#0d2a49; --cp-mid:#18566d; --cp-end:#0b716b; }
+html body .create-hero { --cp-ink:#103147; --cp-mid:#185566; --cp-end:#087b6d; }
+html body .gs-hero { --cp-ink:#102740; --cp-mid:#194c72; --cp-end:#145f78; }
+html body .gb-hero { --cp-ink:#0a3040; --cp-mid:#11604e; --cp-end:#08725e; }
+html body .cp-hero { --cp-ink:#0b2442; --cp-mid:#17516c; --cp-end:#087569; }
+html body .cp-password-hero { --cp-ink:#0b2741; --cp-mid:#174c65; --cp-end:#087266; }
+html body .gb-active-card { --cp-ink:#0d3044; --cp-mid:#115646; --cp-end:#08705c; }
+html body .gb-active-card.trial { --cp-ink:#103e3b; --cp-mid:#13644e; --cp-end:#087b60; }
+html body :is(.g97-new-banner-primary,.gs-hero-link,.accounts-hero-add) {color:#075d57!important;}
+html body :is(.g97-new-banner-metric,.accounts-hero-stat,.orders-stat) {
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06))!important;
+  border-color:rgba(213,250,242,.27)!important;
+}
+html body :is(.g97-new-banner-metric,.accounts-hero-stat) {box-shadow:0 5px 18px #062f4120;}
+html body :is(.orders-heading-title,.orders-heading-subtitle,.orders-stat-value,.orders-stat-label,.orders-status-heading){color:#fff!important;}
+html body .orders-status-tab.is-current {color:#075d57!important;}
+html body :is(.orders-stat-icon,.orders-status-count){color:#087469!important;background:#d9f7ef!important;}
+html body .od-hero { --cp-ink:#092b42; --cp-mid:#174e68; --cp-end:#116a68; }
+html body :is(.od-hero-eyebrow,.od-hero-amount-label,.od-hero-order,.od-hero-status-area small){color:#d6efef!important;}
+html body .od-hero-amount {color:#fff!important;}
+html body .od-hero-top {border-color:#d8f7ee33!important;}
+html body .gb-expired-top {
+  background:radial-gradient(ellipse at 100% 0%,#f9a49b44,transparent 48%),repeating-linear-gradient(132deg,transparent 0 22px,#ffffff12 23px,transparent 24px 46px),linear-gradient(115deg,#701d3c,#a52e4a 65%,#b9384d)!important;
+}
+html body .gb-expired-bottom {background:linear-gradient(110deg,#fff1f2,#fff8fa)!important;}
+html body .cizpay-public-hero {background:#eef8f7!important;}
+html body .cizpay-public-hero > .absolute.inset-0 {
+  background:radial-gradient(ellipse at 85% 42%,#a2e9d6 0,transparent 38%),repeating-linear-gradient(132deg,transparent 0 32px,#0b766709 33px,transparent 34px 66px),linear-gradient(115deg,#f7fcff,#e8f7f5 66%,#d2eee8)!important;
+}
+html body .cizpay-public-hero h1 .bg-clip-text {background-image:linear-gradient(120deg,#08735f,#145a88)!important;}
+html body .cizpay-product-demo > .relative.bg-white {box-shadow:0 20px 45px #113b4c29!important;}
+html body .cizpay-product-demo .bg-slate-950 {background:linear-gradient(120deg,#0b2340,#0a7468)!important;}
+html body .cizpay-public-hero .btn-primary {background:linear-gradient(120deg,#0b3551,#087d69)!important;border-color:#0b6f65!important;}
+html body .bg-gradient-to-br.from-slate-950.via-brand-950,
+html body section > .relative.mx-auto.max-w-6xl.overflow-hidden.rounded-3xl.bg-slate-950 {
+  background:radial-gradient(ellipse at 100% 0%,#58e7c333,transparent 52%),repeating-linear-gradient(132deg,transparent 0 22px,#a0f0e018 23px,transparent 24px 46px),linear-gradient(115deg,#092645,#14566b 65%,#0b7467)!important;
+}
+html body .bg-gradient-to-br.from-slate-950.via-brand-950 .text-slate-400 {color:#cbe6e9!important;}
+html body .bg-gradient-to-br.from-slate-950.via-brand-950 .text-slate-500 {color:#b6d8de!important;}
+@media(max-width:767px) {
+  html body :is(.g97-new-banner,.cp-meridian-hero,.accounts-hero,.g97-banner,.gs-hero,.gb-hero,.cp-hero,.create-hero,.cp-password-hero,.gb-active-card,.od-hero,.orders-overview) {
+    background:radial-gradient(ellipse at 100% -20%,#36d7b940,transparent 52%),repeating-linear-gradient(132deg,transparent 0 22px,#b5f7e910 23px,transparent 24px 46px),linear-gradient(125deg,var(--cp-ink),var(--cp-mid) 78%,var(--cp-end))!important;
+  }
+}
+</style>
 </head>
 <body class="h-full bg-slate-50 text-slate-800 antialiased">
     @yield('body')
