@@ -16,6 +16,26 @@
 @media(max-width:760px){.atlas{display:block}.atlas-side{min-height:0;padding:25px 22px 49px;border-radius:0 0 30px 30px}.wordmark-icon{width:38px;height:38px;border-radius:10px}.wordmark-text{font-size:25px}.side-content{margin:22px 0 0}.side-content h2{font-size:27px;max-width:290px;margin:0;letter-spacing:-.035em}.side-content p,.side-features,.side-footer{display:none}.atlas-main{margin:-30px 14px 0;padding:26px 19px 20px;background:#fff;border:1px solid #e1ecef;border-radius:22px;box-shadow:0 12px 32px #1b637315;align-items:stretch}.login-card{max-width:none}.login-intro{margin-bottom:22px}.heading{font-size:29px}.subheading{font-size:13px}.login-form{gap:16px}.input{height:52px;background:#f9fcfd}.register-line{margin-top:20px;padding-top:18px;font-size:13px}.card-footer{margin-top:24px;font-size:11px}.secure-label{font-size:11px}}
 @media(max-width:350px){.atlas-main{margin-left:9px;margin-right:9px;padding:22px 15px}.side-content h2{font-size:24px}.forgot-link,.field-label{font-size:12px}.remember,.secure-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* CIZPAY_LOGIN_MOBILE_V2 */
+@media(max-width:760px){
+ body{background:linear-gradient(160deg,#e9f6f7 0%,#f7fbfd 46%,#edf7f4 100%)}
+ .atlas{max-width:480px;margin:auto;min-height:100dvh;padding:0 0 max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center}
+ .atlas-side{width:100%;min-height:0;padding:max(24px,env(safe-area-inset-top)) 20px 20px;border-radius:0;background:transparent;color:#123650;align-items:center;overflow:visible}
+ .atlas-side::before,.atlas-side::after{display:none}
+ .wordmark{color:#123650;gap:9px;justify-content:center}
+ .wordmark-icon{width:46px;height:46px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 4px 16px #137c9820}
+ .wordmark-text{font-size:29px;letter-spacing:-1.2px}.wordmark-text b{color:#11945e}
+ .side-content{display:none}.side-footer{display:block;color:#688697;font-size:11px;font-weight:650;margin-top:8px;letter-spacing:.02em}
+ .atlas-main{position:relative;display:block;width:calc(100% - 32px);margin:0 16px;padding:27px 19px 19px;max-width:390px;border:1px solid #dbe9eb;border-radius:24px;box-shadow:0 12px 34px #165d7420;background:#fff;overflow:hidden}
+ .atlas-main::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#1264c7,#22c9a2)}
+ .login-intro{text-align:center;margin-bottom:23px}.heading{font-size:26px;line-height:1.18;letter-spacing:-.04em;margin:0 0 7px}.subheading{font-size:13px;color:#627d8e}
+ .login-form{gap:15px}.field-heading{margin-bottom:7px}.field-label,.forgot-link{font-size:12px}.input{height:51px;background:#f7fbfc;border:1px solid #d1e2e7;border-radius:11px}.input-icon{left:13px;color:#7393a6;width:19px;height:19px}.input{padding-left:42px}.password-input{padding-right:46px}
+ .options{gap:6px}.remember,.secure-label{font-size:11px}.remember input{width:17px;height:17px}.login-button{min-height:52px;border-radius:12px;background:linear-gradient(112deg,#1266bf,#087f78);font-size:15px;box-shadow:0 6px 16px #0b719c30}
+ .register-line{font-size:12px;margin-top:19px;padding-top:17px;line-height:1.5;border-top:1px solid #e2edef}.card-footer{margin-top:17px;font-size:11px;color:#8095a1}
+}
+@media(max-width:350px){.atlas-main{width:calc(100% - 24px);margin:0 12px;padding:23px 15px 16px}.heading{font-size:24px}.options{gap:4px}.secure-label{font-size:10px}.wordmark-text{font-size:26px}}
+@media(max-width:760px) and (max-height:640px){.atlas{justify-content:flex-start}.atlas-side{padding-top:18px;padding-bottom:15px}.atlas-main{padding-top:21px}.login-intro{margin-bottom:17px}.login-form{gap:12px}.register-line{margin-top:15px;padding-top:13px}.card-footer{margin-top:13px}}
+
 </style>
 </head>
 <body>
