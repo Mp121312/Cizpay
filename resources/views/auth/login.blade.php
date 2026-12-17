@@ -68,6 +68,26 @@
 @media(max-width:350px){.atlas-side{padding-left:18px;padding-right:18px}.side-content h2{font-size:23px}.side-content p{font-size:10px}.atlas-art{right:3px;width:125px}.atlas-main{width:calc(100% - 18px);padding:21px 15px 16px}.heading{font-size:24px}}
 @media(max-width:760px) and (max-height:640px){.atlas-side{padding-top:15px;padding-bottom:34px}.side-content{margin-top:15px}.side-content h2{font-size:24px}.side-content p{display:none}.atlas-art{width:118px;bottom:16px}.atlas-main{margin-top:-20px;padding-top:20px}.login-intro{margin-bottom:16px}.login-form{gap:12px}.register-line{margin-top:13px;padding-top:12px}.card-footer{margin-top:11px}}
 
+/* CIZPAY_LOGIN_CLEAN_V4 */
+.atlas-mobile-copy{display:none}
+@media(max-width:760px){
+ .atlas{background:#eef5f7;padding-bottom:max(15px,env(safe-area-inset-bottom))}
+ .atlas-side{padding:max(17px,env(safe-area-inset-top)) 21px 35px;background:radial-gradient(ellipse at 100% 70%,#127d86 0%,transparent 65%),linear-gradient(112deg,#102e51 0%,#154969 100%);min-height:184px}
+ .atlas-side::before{opacity:.38;background:repeating-radial-gradient(ellipse at 105% 90%,transparent 0 29px,#b5f4ef2b 30px 31px,transparent 32px 48px)}
+ .wordmark{gap:8px}.wordmark-icon{width:31px;height:31px;border-radius:8px}.wordmark-text{font-size:24px}
+ .side-content{margin-top:15px;max-width:56%}.side-content h2{font-size:25px;line-height:1.08;margin-bottom:8px;letter-spacing:-.035em}
+ .side-content p:not(.atlas-mobile-copy){display:none}.side-content .atlas-mobile-copy{display:block;font-size:11.5px;line-height:1.4;font-weight:500;max-width:166px;color:#d7edf0}
+ .atlas-art{width:clamp(126px,39vw,176px);right:11px;bottom:19px;filter:drop-shadow(0 6px 8px #06243930)}
+ .atlas-main{width:calc(100% - 24px);margin:-22px auto 0;padding:22px 20px 17px;border-radius:22px;border:1px solid #e0eaed;box-shadow:0 9px 24px #1b536514}
+ .login-intro{margin-bottom:20px}.heading{font-size:25px;font-weight:800;letter-spacing:-.036em;margin-bottom:6px}.subheading{font-size:13px;color:#647a8b;line-height:1.4}
+ .login-form{gap:15px}.field-heading{margin-bottom:7px}.field-label,.forgot-link{font-size:12.5px;font-weight:700}
+ .input{height:50px;border-color:#d5e3e9;background:#f9fcfd;border-radius:11px}.input::placeholder{color:#8598a6}.input-icon{color:#708c9e}
+ .options{gap:6px;min-height:22px}.remember,.secure-label{font-size:11px;color:#526c7e}.login-button{min-height:51px;border-radius:11px;box-shadow:0 5px 13px #0c7e9b24}.login-button svg{right:16px}
+ .register-line{font-size:12.5px;margin-top:17px;padding-top:16px;color:#607487}.card-footer{margin-top:15px;font-size:11px;color:#8195a3}
+}
+@media(max-width:350px){.atlas-side{padding-left:16px;padding-right:16px;min-height:173px}.side-content h2{font-size:23px}.side-content .atlas-mobile-copy{font-size:10.5px}.atlas-art{right:5px;width:120px}.atlas-main{width:calc(100% - 18px);padding:20px 15px 16px}.heading{font-size:23px}.field-label,.forgot-link{font-size:12px}}
+@media(max-width:760px) and (max-height:640px){.atlas-side{min-height:153px;padding-top:12px;padding-bottom:29px}.side-content{margin-top:12px}.side-content h2{font-size:23px;margin:0}.side-content .atlas-mobile-copy{display:none}.atlas-art{width:116px;bottom:17px}.atlas-main{margin-top:-18px;padding-top:19px}.login-intro{margin-bottom:16px}.login-form{gap:12px}.card-footer{margin-top:11px}}
+
 </style>
 </head>
 <body>
@@ -80,7 +100,7 @@
                     <path d="M31 30 L62 20 L47 51 L40 38 Z" fill="#16C653"/>
                     <path d="M40 38 L62 20" stroke="#B9FFD0" stroke-width="2" stroke-linecap="round"/>
                 </svg><span class="wordmark-text">Ciz<b>Pay</b></span></a>
-<div class="side-content"><h2>Payments, <em>simplified.</em></h2><p>Manage UPI payments, payment links and merchant accounts from your dashboard.</p><div class="side-features"><span class="side-feature"><i aria-hidden="true">✓</i> UPI payment links</span><span class="side-feature"><i aria-hidden="true">✓</i> Payment tracking</span></div></div>
+<div class="side-content"><h2>Payments, <em>simplified.</em></h2><p>Manage UPI payments, payment links and merchant accounts from your dashboard.</p><p class="atlas-mobile-copy">Track payments and manage UPI accounts.</p><div class="side-features"><span class="side-feature"><i aria-hidden="true">✓</i> UPI payment links</span><span class="side-feature"><i aria-hidden="true">✓</i> Payment tracking</span></div></div>
 <img class="atlas-art" src="{{ url('/public/cizpay-login-hero.webp') }}" alt="" width="420" height="420" decoding="async"><span class="side-footer">CizPay · UPI Payment Gateway</span>
 </section>
 <section class="atlas-main" aria-labelledby="login-heading">
