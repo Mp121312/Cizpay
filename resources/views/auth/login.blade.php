@@ -36,6 +36,38 @@
 @media(max-width:350px){.atlas-main{width:calc(100% - 24px);margin:0 12px;padding:23px 15px 16px}.heading{font-size:24px}.options{gap:4px}.secure-label{font-size:10px}.wordmark-text{font-size:26px}}
 @media(max-width:760px) and (max-height:640px){.atlas{justify-content:flex-start}.atlas-side{padding-top:18px;padding-bottom:15px}.atlas-main{padding-top:21px}.login-intro{margin-bottom:17px}.login-form{gap:12px}.register-line{margin-top:15px;padding-top:13px}.card-footer{margin-top:13px}}
 
+/* CIZPAY_LOGIN_SIGNATURE_V3 */
+.atlas-art{display:none}
+@media(max-width:760px){
+ body{background:#f2f7fa}
+ .atlas{max-width:none;width:100%;padding:0 0 max(18px,env(safe-area-inset-bottom));display:block;min-height:100dvh;background:linear-gradient(180deg,#0d294b 0 190px,#eef5f8 190px 100%)}
+ .atlas-side{display:block;width:100%;max-width:none;min-height:0;position:relative;isolation:isolate;overflow:hidden;padding:max(19px,env(safe-area-inset-top)) 23px 42px;border-radius:0;background:radial-gradient(ellipse at 92% 67%,#137e8a 0,transparent 58%),linear-gradient(126deg,#10274b,#174a73 66%,#107f80);color:#fff}
+ .atlas-side::before{display:block;inset:0;background:repeating-radial-gradient(ellipse at 104% 86%,transparent 0 20px,#a6f4e218 21px 22px,transparent 23px 36px);opacity:.8}
+ .atlas-side::after{display:none}
+ .wordmark{position:relative;z-index:2;gap:8px;color:#fff}.wordmark-icon{height:33px;width:33px;padding:4px;border-radius:9px;box-shadow:0 4px 10px #00182a30}.wordmark-text{font-size:25px;letter-spacing:-1px}.wordmark-text b{color:#81efc4}
+ .side-footer{display:none}
+ .side-content{display:block;position:relative;z-index:2;max-width:58%;margin:22px 0 0;pointer-events:none}
+ .side-content h2{color:#fff;font-size:clamp(24px,7.1vw,32px);line-height:1.04;letter-spacing:-.045em;margin:0 0 9px}
+ .side-content h2 em{display:block;color:#9ef1d3}
+ .side-content p{display:block;font-size:11px;line-height:1.4;max-width:160px;color:#cfebed;margin:0}
+ .side-features{display:none}
+ .atlas-art{display:block;position:absolute;z-index:1;right:6px;bottom:23px;width:clamp(128px,43vw,190px);height:auto;object-fit:contain;filter:drop-shadow(0 9px 9px #06243944);pointer-events:none}
+ .atlas-main{position:relative;z-index:3;display:block;width:calc(100% - 24px);max-width:420px;margin:-24px auto 0;background:#fff;border:1px solid #dce8eb;border-radius:25px;padding:25px 20px 18px;box-shadow:0 14px 35px #0b38551a;overflow:hidden}
+ .atlas-main::before{display:none}
+ .login-intro{text-align:left;margin-bottom:21px}
+ .heading{font-size:27px;letter-spacing:-.048em;font-weight:850;line-height:1.14;margin:0 0 5px;color:#12334f}
+ .subheading{font-size:13px;color:#6d8394}
+ .login-form{gap:14px}.field-heading{margin-bottom:6px}.field-label,.forgot-link{font-size:12px}
+ .input{height:51px;background:#f7fbfc;border:1px solid #d7e5e9;border-radius:13px;font-size:16px}.input:focus{background:#fff}.input-icon{color:#33798e}
+ .options{gap:6px}.remember,.secure-label{font-size:11px}.remember input{border-radius:4px}
+ .login-button{min-height:52px;border-radius:13px;position:relative;background:linear-gradient(110deg,#155ab6,#087e7d);font-size:15px;box-shadow:0 8px 20px #0c7e9b32}
+ .login-button svg{position:absolute;right:17px;width:19px;height:19px}
+ .register-line{font-size:12px;line-height:1.5;margin-top:17px;padding-top:16px;border-top:1px solid #e2ebef}
+ .card-footer{font-size:10px;margin-top:16px;color:#91a2ae}
+}
+@media(max-width:350px){.atlas-side{padding-left:18px;padding-right:18px}.side-content h2{font-size:23px}.side-content p{font-size:10px}.atlas-art{right:3px;width:125px}.atlas-main{width:calc(100% - 18px);padding:21px 15px 16px}.heading{font-size:24px}}
+@media(max-width:760px) and (max-height:640px){.atlas-side{padding-top:15px;padding-bottom:34px}.side-content{margin-top:15px}.side-content h2{font-size:24px}.side-content p{display:none}.atlas-art{width:118px;bottom:16px}.atlas-main{margin-top:-20px;padding-top:20px}.login-intro{margin-bottom:16px}.login-form{gap:12px}.register-line{margin-top:13px;padding-top:12px}.card-footer{margin-top:11px}}
+
 </style>
 </head>
 <body>
@@ -49,7 +81,7 @@
                     <path d="M40 38 L62 20" stroke="#B9FFD0" stroke-width="2" stroke-linecap="round"/>
                 </svg><span class="wordmark-text">Ciz<b>Pay</b></span></a>
 <div class="side-content"><h2>Payments, <em>simplified.</em></h2><p>Manage UPI payments, payment links and merchant accounts from your dashboard.</p><div class="side-features"><span class="side-feature"><i aria-hidden="true">✓</i> UPI payment links</span><span class="side-feature"><i aria-hidden="true">✓</i> Payment tracking</span></div></div>
-<span class="side-footer">CizPay · UPI Payment Gateway</span>
+<img class="atlas-art" src="{{ url('/public/cizpay-login-hero.webp') }}" alt="" width="420" height="420" decoding="async"><span class="side-footer">CizPay · UPI Payment Gateway</span>
 </section>
 <section class="atlas-main" aria-labelledby="login-heading">
 <div class="login-card"><div class="card-content"><div class="login-intro">
