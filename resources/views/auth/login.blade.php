@@ -88,6 +88,36 @@
 @media(max-width:350px){.atlas-side{padding-left:16px;padding-right:16px;min-height:173px}.side-content h2{font-size:23px}.side-content .atlas-mobile-copy{font-size:10.5px}.atlas-art{right:5px;width:120px}.atlas-main{width:calc(100% - 18px);padding:20px 15px 16px}.heading{font-size:23px}.field-label,.forgot-link{font-size:12px}}
 @media(max-width:760px) and (max-height:640px){.atlas-side{min-height:153px;padding-top:12px;padding-bottom:29px}.side-content{margin-top:12px}.side-content h2{font-size:23px;margin:0}.side-content .atlas-mobile-copy{display:none}.atlas-art{width:116px;bottom:17px}.atlas-main{margin-top:-18px;padding-top:19px}.login-intro{margin-bottom:16px}.login-form{gap:12px}.card-footer{margin-top:11px}}
 
+/* CIZPAY_LOGIN_MOBILE_NATIVE_V5 */
+@media(max-width:760px){
+ html,body{background:#fff;color:#17324a}
+ .atlas{display:flex;flex-direction:column;max-width:460px;width:100%;min-height:100dvh;margin:0 auto;padding:0 0 max(16px,env(safe-area-inset-bottom));background:#fff}
+ .atlas-side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;min-height:0;padding:max(17px,env(safe-area-inset-top)) 20px 0;background:none;color:#15334d;overflow:visible;border-radius:0}
+ .atlas-side::before,.atlas-side::after{display:none}
+ .wordmark{display:inline-flex;position:static;color:#123650;gap:8px;justify-content:flex-start}
+ .wordmark-icon{width:36px;height:36px;padding:3px;border-radius:10px;background:#f1f8ff;box-shadow:none}
+ .wordmark-text{font-size:25px;letter-spacing:-1px}.wordmark-text b{color:#12955f}
+ .side-footer{display:block;grid-column:2;grid-row:1;font-size:10px;line-height:1.2;margin:0;max-width:100px;color:#627f91;text-align:right;font-weight:650}
+ .side-content{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;min-height:128px;width:100%;max-width:none;margin:0;padding:18px 42% 18px 16px;border:1px solid #cce6ea;border-radius:17px;overflow:hidden;background:radial-gradient(circle at 100% 90%,#c1f3e1 0,transparent 63%),linear-gradient(120deg,#edf5ff,#e8fbf4);pointer-events:none}
+ .side-content::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 93% 115%,transparent 0 21px,#1b90a51a 22px 23px,transparent 24px 38px)}
+ .side-content h2{font-size:24px;line-height:1.08;letter-spacing:-.045em;color:#123650;margin:0 0 7px;font-weight:850}.side-content h2 em{display:block;color:#087d72}
+ .side-content .atlas-mobile-copy{display:block;font-size:11px;line-height:1.4;color:#527486;margin:0;max-width:155px}
+ .atlas-art{display:block;z-index:3;position:absolute;right:25px;bottom:4px;width:clamp(111px,36vw,153px);height:auto;filter:drop-shadow(0 5px 6px #0e687d20);pointer-events:none}
+ .atlas-main{display:block;position:relative;width:100%;max-width:none;margin:0;padding:25px 21px 0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible}
+ .atlas-main::before{display:none}
+ .login-card{max-width:none}.login-intro{text-align:left;margin:0 0 20px}
+ .heading{font-size:27px;line-height:1.15;margin-bottom:6px;color:#142f49}.subheading{font-size:13px;line-height:1.4;color:#6c8090}
+ .login-form{gap:16px}.field-heading{margin-bottom:8px}.field-label,.forgot-link{font-size:13px}
+ .input{height:52px;background:#fff;border-color:#d9e3ea;border-radius:10px;box-shadow:0 2px 4px #15334d06}.input-icon{color:#648294}.input:focus{background:#fafefe}
+ .options{min-height:22px}.remember,.secure-label{font-size:11px;color:#557080}
+ .login-button{height:52px;position:relative;border-radius:10px;background:#123e62;box-shadow:0 6px 16px #173d5c1a;color:#fff}.login-button svg{right:17px}
+ .register-line{margin-top:20px;padding:0;border:0;font-size:12px;text-align:center;color:#6e8493}
+ .register-line a{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:8px 10px;border:1px solid #b3d5d8;border-radius:10px;background:#f6fcfc;color:#087e74;font-size:13px;text-decoration:none}
+ .card-footer{margin-top:18px;padding-top:0;font-size:11px;color:#8ba0af;text-align:center}
+}
+@media(max-width:350px){.atlas-side{padding-left:15px;padding-right:15px}.side-content{min-height:119px;padding-left:13px}.side-content h2{font-size:22px}.atlas-art{right:18px;width:109px}.atlas-main{padding:22px 16px 0}.heading{font-size:25px}}
+@media(max-width:760px) and (max-height:640px){.atlas-side{padding-top:13px;gap:9px}.side-content{min-height:108px;padding-top:13px;padding-bottom:13px}.side-content h2{font-size:22px;margin-bottom:5px}.atlas-art{width:106px;bottom:3px}.atlas-main{padding-top:19px}.login-intro{margin-bottom:15px}.login-form{gap:12px}.register-line{margin-top:15px}.card-footer{margin-top:12px}}
+
 </style>
 </head>
 <body>
